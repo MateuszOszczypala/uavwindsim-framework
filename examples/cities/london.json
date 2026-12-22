@@ -1,0 +1,283 @@
+{
+  "name": "london_W_5mps",
+  "environment": {
+    "city": "london"
+  },
+  "path": {
+    "control_points": [
+      [
+        18.5,
+        19.5,
+        5.0
+      ],
+      [
+        18.8244,
+        19.1756,
+        12.7859
+      ],
+      [
+        19.0,
+        19.0,
+        17.0
+      ],
+      [
+        21.7,
+        21.7,
+        18.8
+      ],
+      [
+        22.3,
+        22.3,
+        19.2
+      ],
+      [
+        25.0,
+        25.0,
+        21.0
+      ],
+      [
+        26.7409,
+        28.8299,
+        21.3482
+      ],
+      [
+        45.3643,
+        69.8014,
+        25.0729
+      ],
+      [
+        55.0,
+        91.0,
+        27.0
+      ],
+      [
+        61.3,
+        113.5,
+        27.0
+      ],
+      [
+        62.7,
+        118.5,
+        27.0
+      ],
+      [
+        69.0,
+        141.0,
+        27.0
+      ],
+      [
+        76.104,
+        163.2592,
+        27.0
+      ],
+      [
+        92.9192,
+        215.9468,
+        27.0
+      ],
+      [
+        99.0,
+        235.0,
+        27.0
+      ],
+      [
+        111.523,
+        250.5841,
+        27.5566
+      ],
+      [
+        163.9541,
+        315.8317,
+        29.8868
+      ],
+      [
+        189.0,
+        347.0,
+        31.0
+      ],
+      [
+        219.5751,
+        372.7894,
+        31.2659
+      ],
+      [
+        412.8085,
+        535.7776,
+        32.9462
+      ],
+      [
+        419.0,
+        541.0,
+        33.0
+      ],
+      [
+        427.1,
+        541.0,
+        33.0
+      ],
+      [
+        428.9,
+        541.0,
+        33.0
+      ],
+      [
+        437.0,
+        541.0,
+        33.0
+      ],
+      [
+        442.8238,
+        546.6297,
+        33.0
+      ],
+      [
+        768.2405,
+        861.1991,
+        33.0
+      ],
+      [
+        797.0,
+        889.0,
+        33.0
+      ],
+      [
+        835.1349,
+        900.2671,
+        28.6665
+      ],
+      [
+        869.651,
+        910.4651,
+        24.7442
+      ],
+      [
+        885.0,
+        915.0,
+        23.0
+      ],
+      [
+        899.4,
+        922.2,
+        23.0
+      ],
+      [
+        912.0377,
+        928.5189,
+        23.0
+      ],
+      [
+        917.0,
+        931.0,
+        23.0
+      ],
+      [
+        921.5,
+        929.2,
+        20.3
+      ],
+      [
+        922.5,
+        928.8,
+        19.7
+      ],
+      [
+        927.0,
+        927.0,
+        17.0
+      ],
+      [
+        931.8567,
+        929.1206,
+        15.3583
+      ],
+      [
+        962.5,
+        942.5,
+        5.0
+      ]
+    ]
+  },
+  "wind": {
+    "enu_mps": [
+      5.0,
+      9.184850993605148e-16,
+      0.0
+    ]
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5,
+    "mode": "reference",
+    "overrides": {}
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "acceleration_feedforward": true,
+    "drag_compensation": true,
+    "wind_estimate": "planned",
+    "drag_model_scale": 1.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5,
+    "stop_on_collision": false
+  },
+  "metadata": {
+    "city": {
+      "key": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "continent": "Europe",
+      "district": "City of London: Bishopsgate, Leadenhall, Bank",
+      "lat": 51.514,
+      "lon": -0.085
+    },
+    "wind": {
+      "from": "W",
+      "speed_mps": 5.0
+    },
+    "path": "example path from uavwindsim.planning.plan_example_path (not an optimised path)",
+    "planner": {
+      "grid_cells": 558,
+      "expansions": 1142,
+      "corners": 12,
+      "control_points": 38,
+      "polyline_length_m": 1389.04,
+      "rounding_iterations": 2,
+      "cell_m": 2.0,
+      "margin_m": 1.0,
+      "vertical_weight": 3.0
+    },
+    "map_source": "Overture Maps Foundation, buildings theme (building, building_part), release 2026-12-16.0",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "data_licence": "ODbL-1.0"
+  }
+}

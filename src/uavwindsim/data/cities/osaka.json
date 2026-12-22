@@ -1,0 +1,73 @@
+{
+  "format": "uavwindsim_city_v1",
+  "city": {
+    "key": "osaka",
+    "name": "Osaka",
+    "country": "Japan",
+    "continent": "Asia",
+    "district": "Kita: Umeda, Osaka Station",
+    "lat": 34.702,
+    "lon": 135.496
+  },
+  "domain_m": [
+    1000.0,
+    1000.0,
+    120.0
+  ],
+  "voxel_size_m": 1.0,
+  "clearance_m": 5.0,
+  "frame": {
+    "projection": "+proj=tmerc +lat_0=34.7020000 +lon_0=135.4960000 +k=1 +x_0=500 +y_0=500 +ellps=WGS84 +units=m +no_defs",
+    "axes": "x east, y north, z up; origin at the south-west corner, ground at z = 0",
+    "terrain": "flat (heights are above ground)"
+  },
+  "source": {
+    "dataset": "Overture Maps Foundation, buildings theme (building, building_part)",
+    "release": "2026-12-16.0",
+    "location": "s3://overturemaps-us-west-2/release/2026-12-16.0/theme=buildings/",
+    "licence": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors, Overture Maps Foundation",
+    "feature_sources": {
+      "OpenStreetMap": 900,
+      "Microsoft ML Buildings": 7,
+      "doi:10.5281/zenodo.8174931": 3
+    }
+  },
+  "model": {
+    "level_of_detail": "LoD1 (flat-roofed prisms)",
+    "floor_height_m": 3.0,
+    "height_rule": "height, else num_floors x floor height, else median of the 10 nearest buildings with a known height",
+    "parts_rule": "a building with parts is replaced by its parts"
+  },
+  "statistics": {
+    "prisms_in_tile": 910,
+    "height_source_share_by_area": {
+      "height": 0.2952,
+      "num_floors": 0.6309,
+      "imputed": 0.0739
+    },
+    "height_source_count": {
+      "height": 263,
+      "num_floors": 346,
+      "imputed": 301
+    },
+    "footprint_area_m2": 477639.9,
+    "max_building_height_m": 192.1,
+    "prisms_above_tile_top": 21,
+    "occupied_fraction": 0.14647,
+    "prohibited_fraction": 0.24815,
+    "obstacle_boxes": 12109
+  },
+  "start_m": [
+    23.5,
+    26.5,
+    5.0
+  ],
+  "goal_m": [
+    951.5,
+    996.5,
+    5.0
+  ],
+  "endpoint_rule": "points at 5 m altitude nearest to (20, 20, 5) and (980, 980, 5) in the largest 6-connected region of voxels at least 3 m from the prohibited zone and inside the 2-120 m altitude band",
+  "generated_by": "uavwindsim 0.1.0 build-city"
+}

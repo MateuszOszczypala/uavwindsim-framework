@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "uavwindsim: flight simulation of B-spline UAV trajectories in 3-D urban environments with steady wind"
+version: 0.1.0
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/MateuszOszczypala/uavwindsim"
+authors:
+  # TODO: complete author list, affiliations and ORCID iDs before release.
+  - family-names: "Oszczypala"
+    given-names: "Mateusz"
+keywords:
+  - UAV
+  - trajectory planning
+  - B-spline
+  - wind
+  - minimum-time speed optimisation
+  - simulation

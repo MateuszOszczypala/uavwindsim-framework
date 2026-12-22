@@ -1,0 +1,3 @@
+src/uavwindsim/_vendor/wind_mtsos.py -text
+src/uavwindsim/_vendor/bernstein_bounds.py -text
+*.npz binary

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-1: #ffffff;
+  --page: #f9f9f9;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --critical: #dc3c3d;
+  --sky: #dfe8f0;
+  --ground: #e9ebe6;
+  --building: #cfc9bf;
+  --v-collision: #c8302f; --v-zone: #9a6700; --v-altitude: #c2185b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-1: #191919; --page: #0b0b0b; --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --series-6: #0aac23; --series-7: #9887ef;
+    --critical: #eb6263; --sky: #1d2329; --ground: #2a2d2b; --building: #6d6a64;
+    --v-collision: #eb6263; --v-zone: #e8b23a; --v-altitude: #e8679a;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-1: #191919; --page: #0b0b0b; --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --series-6: #0aac23; --series-7: #9887ef;
+  --critical: #eb6263; --sky: #1d2329; --ground: #2a2d2b; --building: #6d6a64;
+  --v-collision: #eb6263; --v-zone: #e8b23a; --v-altitude: #e8679a;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body.viz-root { background: var(--page); color: var(--text-primary);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+#app { display: grid; grid-template-rows: 1fr auto; height: 100vh; }
+#scene { position: relative; min-height: 0; }
+#scene canvas { display: block; }
+.panel { position: absolute; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+#hud { top: 12px; left: 12px; width: 268px; }
+#hud h1 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+#hud .sub { color: var(--text-secondary); margin-bottom: 8px; }
+#hud table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#hud td { padding: 1px 0; }
+#hud td:last-child { text-align: right; }
+#hud td.k { color: var(--text-secondary); }
+#hud .warn { color: var(--critical); font-weight: 600; }
+#layers { top: 12px; right: 12px; width: 220px; }
+#layers label { display: flex; gap: 6px; align-items: center; margin: 2px 0; }
+#layers select { width: 100%; margin-top: 2px; }
+#layers .row { margin-top: 6px; color: var(--text-secondary); }
+.chip { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+#metrics { right: 12px; bottom: 12px; width: 320px; max-height: 45%; overflow: auto; display: none; }
+#metrics table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 12px; }
+#metrics td { padding: 2px 4px; border-bottom: 1px solid var(--grid); }
+#metrics td:last-child { text-align: right; }
+#bottom { background: var(--surface-1); border-top: 1px solid var(--border); padding: 8px 12px 10px; }
+#controls { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+#controls button, #controls select { font: inherit; padding: 3px 10px; border-radius: 6px;
+  border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); cursor: pointer; }
+#slider { flex: 1; }
+#tlabel { font-variant-numeric: tabular-nums; min-width: 120px; text-align: right; color: var(--text-secondary); }
+#charts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.chart { position: relative; }
+.chart .title { font-weight: 600; font-size: 12px; }
+.chart .legend { color: var(--text-secondary); font-size: 11px; min-height: 15px; }
+.chart canvas { width: 100%; height: 120px; display: block; cursor: crosshair; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 6px; font-size: 11px; display: none; white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12); font-variant-numeric: tabular-nums; z-index: 5; }
+#loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-secondary); }
+</style>
+</head>
+<body class="viz-root">
+<div id="app">
+  <div id="scene">
+    <div id="loading">Loading 3-D scene…</div>
+    <div id="hud" class="panel">
+      <h1 id="title"></h1>
+      <div class="sub" id="subtitle"></div>
+      <table id="hudtable"></table>
+    </div>
+    <div id="layers" class="panel">
+      <label><input type="checkbox" id="l-buildings" checked> Buildings</label>
+      <label><input type="checkbox" id="l-ref" checked> MTSOS reference (speed)</label>
+      <label><input type="checkbox" id="l-trail" checked><span class="chip" style="background:var(--series-2)"></span>Flown path</label>
+      <label><input type="checkbox" id="l-ctrl"> Control polygon</label>
+      <label id="l-safety-row"><input type="checkbox" id="l-safety" checked> Safety violations</label>
+      <div id="safety-legend" style="font-size:11px;color:var(--text-secondary);margin-left:22px"></div>
+      <label><input type="checkbox" id="l-vec" checked> Velocity triangle</label>
+      <div style="font-size:11px;color:var(--text-secondary);margin-left:22px">
+        <span class="chip" style="background:var(--series-1)"></span>ground
+        <span class="chip" style="background:var(--series-7);margin-left:6px"></span>air
+        <span class="chip" style="background:var(--series-6);margin-left:6px"></span>wind</div>
+      <div class="row">Camera</div>
+      <select id="camera"><option value="follow">Follow UAV</option><option value="orbit">Free orbit</option><option value="top">Top view</option></select>
+      <div class="row">Tracking-error magnification</div>
+      <select id="exag"><option>1</option><option>5</option><option selected>10</option><option>50</option></select>
+      <div class="row">UAV marker scale</div>
+      <select id="uavscale"><option>1</option><option>4</option><option selected>8</option><option>16</option></select>
+      <label style="margin-top:8px"><input type="checkbox" id="l-metrics"> Metrics table</label>
+    </div>
+    <div id="metrics" class="panel"><table id="mtable"></table></div>
+  </div>
+  <div id="bottom">
+    <div id="controls">
+      <button id="play">Play</button>
+      <select id="speed"><option>0.5</option><option>1</option><option>2</option><option selected>5</option><option>10</option><option>20</option></select>
+      <input type="range" id="slider" min="0" max="1" step="0.001" value="0">
+      <span id="tlabel"></span>
+      <select id="reccam" title="Camera of the recorded video">
+        <option value="chase">Video: chase</option><option value="follow">Video: follow</option>
+        <option value="top">Video: top</option><option value="overview">Video: overview</option></select>
+      <button id="rec" title="Record the flight as a 1280x720 video at the selected playback speed">Record video</button>
+    </div>
+    <div id="charts"></div>
+  </div>
+</div>
+<script type="application/json" id="sim-data">__DATA_JSON__</script>
+<script type="text/plain" id="three-src">__THREE_SRC__</script>
+<script type="text/plain" id="orbit-src">__ORBIT_SRC__</script>
+<script type="module">
+const D = JSON.parse(document.getElementById('sim-data').textContent);
+const threeURL = URL.createObjectURL(new Blob([document.getElementById('three-src').textContent], {type: 'text/javascript'}));
+const THREE = await import(threeURL);
+const orbitSrc = document.getElementById('orbit-src').textContent.replace("from 'three'", `from '${threeURL}'`);
+const { OrbitControls } = await import(URL.createObjectURL(new Blob([orbitSrc], {type: 'text/javascript'})));
+
+const css = (name) => getComputedStyle(document.body).getPropertyValue(name).trim();
+const F = D.flight, M = D.meta, N = F.t.length;
+const tEnd = F.t[N - 1];
+const vec = (arr, i) => [arr[3 * i], arr[3 * i + 1], arr[3 * i + 2]];
+
+// ------------------------------------------------------------------ scene
+const host = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+host.prepend(renderer.domElement);
+document.getElementById('loading').remove();
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 1, 20000);
+camera.up.set(0, 0, 1);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+const [dx0, dy0, dz0, dx1, dy1, dz1] = M.domain;
+const cx = (dx0 + dx1) / 2, cy = (dy0 + dy1) / 2, span = Math.max(dx1 - dx0, dy1 - dy0);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8d8a83, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(cx - 0.6 * span, cy - 0.9 * span, 1.2 * span);
+scene.add(sun);
+
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(dx1 - dx0, dy1 - dy0),
+  new THREE.MeshLambertMaterial({color: 0xffffff}));
+ground.position.set(cx, cy, 0);
+scene.add(ground);
+const grid = new THREE.GridHelper(span, Math.round(span / 100), 0x999999, 0xbbbbbb);
+grid.rotation.x = Math.PI / 2; grid.position.set(cx, cy, 0.05);
+grid.material.transparent = true; grid.material.opacity = 0.35;
+scene.add(grid);
+
+// Buildings: one merged mesh of boxes (no bottom faces).
+function buildingMesh(b) {
+  const nb = b.length / 6;
+  const pos = new Float32Array(nb * 20 * 3), nor = new Float32Array(nb * 20 * 3), col = new Float32Array(nb * 20 * 3);
+  const idx = new Uint32Array(nb * 30);
+  let zmax = 1;
+  for (let i = 0; i < nb; i++) zmax = Math.max(zmax, b[6 * i + 5]);
+  const faces = [ // [normal, 4 corners as (xsel, ysel, zsel)]
+    [[0, 0, 1], [[0,0,1],[1,0,1],[1,1,1],[0,1,1]]],
+    [[1, 0, 0], [[1,0,0],[1,1,0],[1,1,1],[1,0,1]]],
+    [[-1, 0, 0], [[0,1,0],[0,0,0],[0,0,1],[0,1,1]]],
+    [[0, 1, 0], [[1,1,0],[0,1,0],[0,1,1],[1,1,1]]],
+    [[0, -1, 0], [[0,0,0],[1,0,0],[1,0,1],[0,0,1]]],
+  ];
+  let v = 0, k = 0;
+  for (let i = 0; i < nb; i++) {
+    const x = [b[6*i], b[6*i+3]], y = [b[6*i+1], b[6*i+4]], z = [b[6*i+2], b[6*i+5]];
+    for (const [n, corners] of faces) {
+      const v0 = v;
+      for (const c of corners) {
+        pos.set([x[c[0]], y[c[1]], z[c[2]]], 3 * v);
+        nor.set(n, 3 * v);
+        // Shade by the vertex height, not by the box, so that coplanar faces of
+        // neighbouring boxes get identical colours (no z-fighting pattern).
+        const shade = 0.78 + 0.22 * (z[c[2]] / zmax);
+        const roof = n[2] === 1 ? 1.06 : 1.0;
+        col.set([shade * roof, shade * roof, shade * roof], 3 * v);
+        v++;
+      }
+      idx.set([v0, v0 + 1, v0 + 2, v0, v0 + 2, v0 + 3], k); k += 6;
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: true, color: 0xffffff}));
+}
+const buildings = buildingMesh(D.boxes);
+scene.add(buildings);
+
+// Sequential blue ramp for the reference speed (light = slow, dark = fast).
+const ramp = ['#84b9f3', '#6aabf1', '#519ced', '#338ced', '#257de0', '#2370cd', '#1b64be', '#1757ac', '#0f4a96', '#0e3d7e']
+  .map(h => new THREE.Color(h));
+const vmax = Math.max(...D.ref_curve.speed, 1e-6);
+function rampColor(v) {
+  const x = Math.min(Math.max(v / vmax, 0), 1) * (ramp.length - 1);
+  const i = Math.min(Math.floor(x), ramp.length - 2), f = x - i;
+  return ramp[i].clone().lerp(ramp[i + 1], f);
+}
+function tube(points, radius, colors, seg, opacity) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), false, 'centripetal');
+  seg = seg || Math.min(4000, points.length * 2);
+  const g = new THREE.TubeGeometry(curve, seg, radius, 6, false);
+  if (colors) {
+    const c = new Float32Array(g.attributes.position.count * 3);
+    for (let i = 0; i <= seg; i++) {
+      const col = colors[Math.min(colors.length - 1, Math.round(i / seg * (colors.length - 1)))];
+      for (let j = 0; j <= 6; j++) c.set([col.r, col.g, col.b], 3 * (i * 7 + j));
+    }
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3));
+  }
+  const op = opacity ?? (colors ? 0.6 : 1.0);
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({vertexColors: !!colors, color: 0xffffff,
+    transparent: op < 1, opacity: op}));
+}
+const refPts = [];
+for (let i = 0; i < D.ref_curve.speed.length; i++) refPts.push(vec(D.ref_curve.xyz, i));
+const refTube = tube(refPts, 0.45, D.ref_curve.speed.map(rampColor));
+scene.add(refTube);
+
+// Control polygon.
+const ctrlGroup = new THREE.Group();
+{
+  const pts = D.control_points.map(p => new THREE.Vector3(...p));
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineDashedMaterial({color: 0x666666, dashSize: 8, gapSize: 6}));
+  line.computeLineDistances();
+  ctrlGroup.add(line);
+  for (const p of pts) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(3, 12, 8), new THREE.MeshLambertMaterial({color: 0x666666}));
+    s.position.copy(p); ctrlGroup.add(s);
+  }
+  ctrlGroup.visible = false;
+  scene.add(ctrlGroup);
+}
+// Start and goal.
+for (const [p, c] of [[D.control_points[0], css('--series-6')], [D.control_points[D.control_points.length - 1], css('--critical')]]) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 1.5, 24), new THREE.MeshLambertMaterial({color: c}));
+  m.rotation.x = Math.PI / 2; m.position.set(p[0], p[1], 0.8); scene.add(m);
+}
+
+// Safety events (collisions, clearance zone, altitude band) from uavwindsim.safety.
+const S = D.safety || {events: [], thresholds: {}};
+const KIND = {
+  collision: {color: '--v-collision', label: 'Collision', rank: 3},
+  clearance: {color: '--v-zone', label: 'Clearance zone', rank: 2},
+  altitude_low: {color: '--v-altitude', label: 'Altitude', rank: 1},
+  altitude_high: {color: '--v-altitude', label: 'Altitude', rank: 1},
+  outside_domain: {color: '--v-altitude', label: 'Outside map', rank: 0},
+};
+const sampleKind = new Array(N).fill(null);  // worst kind in violation at each sample
+for (const e of S.events) {
+  for (let i = indexAt(e.start); i < N && F.t[i] <= e.end + 1e-9; i++) {
+    if (F.t[i] < e.start - 1e-9) continue;
+    if (!sampleKind[i] || KIND[e.kind].rank > KIND[sampleKind[i]].rank) sampleKind[i] = e.kind;
+  }
+}
+const activeAt = (tt) => S.events.filter(e => e.start <= tt + 1e-9 && tt <= e.end + 1e-9);
+const kindsPresent = [...new Set(S.events.map(e => KIND[e.kind].label))];
+
+// Flown trail (positions magnified around the reference), a thin tube revealed over time,
+// coloured where it violates a safety rule.
+let exag = 10, trail = null, trailCum = null;
+const TRAIL_SEG = Math.min(6000, 3 * N), TRAIL_RADIAL = 6;
+function fillTrail() {
+  const pts = [], keep = [];
+  for (let i = 0; i < N; i++) {
+    const q = [0, 1, 2].map(a => F.pr[3 * i + a] + exag * (F.p[3 * i + a] - F.pr[3 * i + a]));
+    const last = pts[pts.length - 1];
+    if (!last || Math.hypot(q[0] - last[0], q[1] - last[1], q[2] - last[2]) > 1e-3) { pts.push(q); }
+    keep.push(pts.length - 1);
+  }
+  const cum = [0];
+  for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(...[0, 1, 2].map(a => pts[k][a] - pts[k - 1][a])));
+  const total = cum[cum.length - 1] || 1;
+  trailCum = keep.map(k => cum[k] / total);
+  const visible = trail ? trail.visible : true;
+  if (trail) { scene.remove(trail); trail.geometry.dispose(); }
+  let colors = null;
+  if (S.events.length) {
+    const base = new THREE.Color(css('--series-2'));
+    colors = pts.map(() => base);
+    keep.forEach((k, i) => { if (sampleKind[i]) colors[k] = new THREE.Color(css(KIND[sampleKind[i]].color)); });
+  }
+  trail = pts.length > 1 ? tube(pts, colors ? 0.45 : 0.3, colors, TRAIL_SEG, 1.0) : new THREE.Mesh();
+  if (trail.material && !colors) trail.material.color.set(css('--series-2'));
+  trail.visible = visible;
+  scene.add(trail);
+}
+fillTrail();
+
+// Worst point of every event (drawn through buildings), and the violated altitude limits.
+const safetyGroup = new THREE.Group();
+for (const e of S.events) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(e.kind === 'collision' ? 3 : 2, 20, 14),
+    new THREE.MeshBasicMaterial({color: css(KIND[e.kind].color), depthTest: false, transparent: true, opacity: 0.9}));
+  m.position.set(...e.p); m.renderOrder = 10; safetyGroup.add(m);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(4, 4.8, 32),
+    new THREE.MeshBasicMaterial({color: css(KIND[e.kind].color), depthTest: false, transparent: true,
+                                 opacity: 0.9, side: THREE.DoubleSide}));
+  ring.position.set(...e.p); ring.renderOrder = 10; safetyGroup.add(ring);
+}
+for (const [kind, key] of [['altitude_high', 'altitude_max_m'], ['altitude_low', 'altitude_min_m']]) {
+  if (!S.events.some(e => e.kind === kind)) continue;
+  const z = S.thresholds[key];
+  if (kind === 'altitude_high') {   // the ceiling as a faint sheet, the floor only as its outline
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(dx1 - dx0, dy1 - dy0),
+      new THREE.MeshBasicMaterial({color: css('--v-altitude'), transparent: true, opacity: 0.07,
+                                   side: THREE.DoubleSide, depthWrite: false}));
+    plane.position.set(cx, cy, z); safetyGroup.add(plane);
+  }
+  const edge = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(
+    [[dx0, dy0], [dx1, dy0], [dx1, dy1], [dx0, dy1]].map(([x, y]) => new THREE.Vector3(x, y, z))),
+    new THREE.LineBasicMaterial({color: css('--v-altitude')}));
+  safetyGroup.add(edge);
+}
+scene.add(safetyGroup);
+{
+  const legend = document.getElementById('safety-legend');
+  if (!S.events.length) { legend.textContent = 'none'; }
+  else {
+    const counts = {};
+    for (const e of S.events) { const l = KIND[e.kind].label; counts[l] = (counts[l] || 0) + 1; }
+    const colorOf = l => KIND[Object.keys(KIND).find(k => KIND[k].label === l)].color;
+    legend.innerHTML = Object.entries(counts).map(([l, n]) =>
+      `<span class="chip" style="background:var(${colorOf(l)})"></span>${l} ×${n}`).join('<br>');
+  }
+}
+
+// UAV model: x forward, y left, z up (1 unit = 1 m at scale 1).
+function makeUav() {
+  const g = new THREE.Group();
+  const dark = new THREE.MeshLambertMaterial({color: 0x2b2f36});
+  const front = new THREE.MeshLambertMaterial({color: css('--series-2')});
+  const rotor = new THREE.MeshLambertMaterial({color: 0x9aa3ad, transparent: true, opacity: 0.55});
+  g.add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.2, 0.1), dark));
+  for (const [ang, mat] of [[45, front], [-45, front], [135, dark], [-135, dark]]) {
+    const a = THREE.MathUtils.degToRad(ang);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.035, 0.03), mat);
+    arm.position.set(0.18 * Math.cos(a), 0.18 * Math.sin(a), 0); arm.rotation.z = a; g.add(arm);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.01, 24), rotor);
+    disc.rotation.x = Math.PI / 2; disc.position.set(0.36 * Math.cos(a), 0.36 * Math.sin(a), 0.04); g.add(disc);
+  }
+  return g;
+}
+const uav = makeUav();
+const uavHolder = new THREE.Group();
+uavHolder.add(uav);
+scene.add(uavHolder);
+let uavScale = 8;
+const ghost = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12),
+  new THREE.MeshBasicMaterial({color: 0x666666, transparent: true, opacity: 0.35}));
+scene.add(ghost);
+const arrows = {
+  ground: new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, css('--series-1')),
+  air: new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, css('--series-7')),
+  wind: new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, css('--series-6')),
+};
+const vecGroup = new THREE.Group();
+Object.values(arrows).forEach(a => vecGroup.add(a));
+scene.add(vecGroup);
+
+// ------------------------------------------------------------------ state
+function indexAt(t) {
+  let lo = 0, hi = N - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (F.t[m] <= t) lo = m; else hi = m; }
+  return lo;
+}
+function lerpArr(arr, i, f) { return arr[i] + f * (arr[Math.min(i + 1, arr.length - 1)] - arr[i]); }
+function lerpVec(arr, i, f) {
+  const j = Math.min(i + 1, N - 1);
+  return [0, 1, 2].map(a => arr[3 * i + a] + f * (arr[3 * j + a] - arr[3 * i + a]));
+}
+function lerpAngle(arr, i, f) {
+  const a = arr[i], b = arr[Math.min(i + 1, arr.length - 1)];
+  let d = ((b - a + 540) % 360) - 180; return (a + f * d + 360) % 360;
+}
+function stateAt(t) {
+  const i = indexAt(t), j = Math.min(i + 1, N - 1);
+  const f = j > i ? Math.min(Math.max((t - F.t[i]) / (F.t[j] - F.t[i]), 0), 1) : 0;
+  const s = {i, t, p: lerpVec(F.p, i, f), pr: lerpVec(F.pr, i, f), v: lerpVec(F.v, i, f), thr: lerpVec(F.f, i, f),
+    heading: lerpAngle(F.heading, i, f)};
+  for (const k of ['gs', 'as', 'vz', 'err', 'xte', 'clr', 'tilt', 'tw', 'crab', 'course']) s[k] = lerpArr(F[k], i, f);
+  s.sat = F.sat[i]; s.zone = F.zone[i];
+  s.alt = s.p[2]; s.active = activeAt(t);
+  return s;
+}
+
+// ------------------------------------------------------------------ HUD
+document.getElementById('title').textContent = M.name;
+const wind = M.wind_true, wspeed = Math.hypot(wind[0], wind[1]);
+const wfrom = wspeed > 0 ? ((Math.atan2(-wind[0], -wind[1]) * 180 / Math.PI) + 360) % 360 : null;
+document.getElementById('subtitle').textContent =
+  `${M.environment} · wind ${wspeed.toFixed(1)} m/s` + (wfrom !== null ? ` from ${wfrom.toFixed(0)}°` : '') +
+  ` · T_ref ${M.t_ref.toFixed(2)} s` + (M.attribution ? ` · buildings ${M.attribution}` : '');
+const fmt = (x, d = 1) => (x === null || x === undefined || Number.isNaN(x)) ? '–' : Number(x).toFixed(d);
+function updateHud(s) {
+  const rows = [
+    ['Time', `${fmt(s.t, 2)} s`],
+    ['Ground speed', `${fmt(s.gs)} m/s`],
+    ['Airspeed', `${fmt(s.as)} / ${fmt(M.limits.airspeed_max, 0)} m/s`, s.as > M.limits.airspeed_max * 1.001],
+    ['Vertical speed', `${fmt(s.vz)} m/s`],
+    ['Course / heading', `${fmt(s.course, 0)}° / ${fmt(s.heading, 0)}°`],
+    ['Crab angle', `${fmt(s.crab)}°`],
+    ['Tilt', `${fmt(s.tilt)}° (max ${fmt(M.vehicle.max_tilt_deg, 0)}°)`, s.sat],
+    ['Thrust / weight', fmt(s.tw, 2)],
+    ['Tracking error', `${fmt(s.err, 2)} m`],
+    ['Altitude', `${fmt(s.alt)} m (band ${fmt(S.thresholds.altitude_min_m, 0)}–${fmt(S.thresholds.altitude_max_m, 0)})`,
+     s.active.some(e => e.kind.startsWith('altitude'))],
+    ['Clearance', s.clr < 0 ? `inside building (${fmt(-s.clr)} m)` : `${fmt(s.clr)} m`,
+     s.active.some(e => e.kind === 'collision' || e.kind === 'clearance')],
+    ['Safety', s.active.length ? [...new Set(s.active.map(e => KIND[e.kind].label))].join(', ') :
+      (S.events.length ? `OK (${S.events.length} event${S.events.length > 1 ? 's' : ''} in flight)` : 'OK'),
+     s.active.length > 0],
+  ];
+  document.getElementById('hudtable').innerHTML = rows.map(([k, v, w]) =>
+    `<tr><td class="k">${k}</td><td class="${w ? 'warn' : ''}">${v}${w ? ' ⚠' : ''}</td></tr>`).join('');
+}
+document.getElementById('mtable').innerHTML = Object.entries(M.metrics).map(([k, v]) =>
+  `<tr><td>${k}</td><td>${typeof v === 'number' ? (Math.abs(v) >= 100 ? v.toFixed(1) : v.toPrecision(4)) : (Array.isArray(v) ? v.map(x => (+x).toFixed(2)).join(', ') : String(v))}</td></tr>`).join('');
+
+// ------------------------------------------------------------------ charts
+const chartDefs = [
+  {title: 'Speed [m/s]', series: [['ground speed', 'gs', '--series-1'], ['airspeed', 'as', '--series-2']],
+   dashed: [['reference ground speed', 'gs_ref']], hlines: [[M.limits.airspeed_max, 'airspeed limit']]},
+  {title: 'Tracking error [m]', series: [['total', 'err', '--series-1'], ['cross-track', 'xte', '--series-2']], ymin: 0},
+  {title: 'Distance to buildings [m] (axis capped)', series: [['flown', 'clr', '--series-1']],
+   hlines: [[S.thresholds.clearance_m ?? M.clearance_m, 'clearance zone']], ymin: 0,
+   events: ['collision', 'clearance']},
+  {title: 'Altitude [m]', series: [['flown', 'alt', '--series-1']],
+   hlines: [[S.thresholds.altitude_min_m, 'min'], [S.thresholds.altitude_max_m, 'max']].filter(h => h[0] !== undefined),
+   ymin: 0, events: ['altitude_low', 'altitude_high'], hfit: true},
+  {title: 'Thrust tilt [deg]', series: [['tilt', 'tilt', '--series-1']], hlines: [[M.vehicle.max_tilt_deg, 'tilt limit']], ymin: 0},
+];
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo || 1, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(10));
+  return t;
+}
+F.alt = F.t.map((_, i) => F.p[3 * i + 2]);
+const charts = chartDefs.map(def => {
+  if (def.hfit) {   // the altitude chart shows the upper limit only when the flight comes near it
+    const top = Math.max(...def.series.flatMap(([, k]) => F[k].filter(Number.isFinite)));
+    def.hlines = def.hlines.filter(h => h[0] <= 1.25 * top);
+  }
+  const el = document.createElement('div'); el.className = 'chart';
+  el.innerHTML = `<div class="title">${def.title}</div><div class="legend"></div><canvas></canvas><div class="tip"></div>`;
+  document.getElementById('charts').appendChild(el);
+  const legend = def.series.map(([n, , c]) =>
+    `<span class="chip" style="background:var(${c})"></span>${n}`).join('&nbsp;&nbsp;') +
+    (def.dashed || []).map(([n]) => `&nbsp;&nbsp;<span style="letter-spacing:-1px">‒ ‒</span> ${n}`).join('') +
+    (def.hlines || []).map(([v, n]) => `&nbsp;&nbsp;<span>┈</span> ${n} ${+v.toFixed(1)}`).join('') +
+    [...new Set(S.events.filter(e => (def.events || []).includes(e.kind)).map(e => e.kind))]
+      .filter((k, i, a) => !(k === 'altitude_low' && a.includes('altitude_high')))
+      .map(k => `&nbsp;&nbsp;<span class="chip" style="background:var(${KIND[k].color});opacity:.5"></span>${KIND[k].label.toLowerCase()}`).join('');
+  el.querySelector('.legend').innerHTML = legend;
+  const finite = (k) => F[k].filter(Number.isFinite);
+  let lo = Math.min(def.ymin ?? Infinity, ...def.series.flatMap(([, k]) => finite(k)));
+  const dataHi = Math.max(...def.series.flatMap(([, k]) => finite(k)), ...(def.dashed || []).flatMap(([, k]) => finite(k)));
+  const lines = def.hlines || [];
+  let hi = Math.max(dataHi, ...lines.map(h => h[0]));
+  if (def.title.startsWith('Distance')) hi = Math.min(hi, Math.max(4 * M.clearance_m, 30));
+  hi = hi + 0.08 * (hi - lo || 1);
+  return {def, el, canvas: el.querySelector('canvas'), tip: el.querySelector('.tip'), lo, hi};
+});
+const pad = {l: 34, r: 8, t: 6, b: 18};
+function drawChart(c, tNow) {
+  const cv = c.canvas, dpr = window.devicePixelRatio || 1;
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  const X = t => pad.l + (t / tEnd) * (w - pad.l - pad.r);
+  const Y = v => pad.t + (1 - (Math.min(Math.max(v, c.lo), c.hi) - c.lo) / (c.hi - c.lo)) * (h - pad.t - pad.b);
+  g.font = '10px system-ui, sans-serif'; g.fillStyle = css('--text-secondary');
+  g.strokeStyle = css('--grid'); g.lineWidth = 1;
+  for (const v of niceTicks(c.lo, c.hi)) {
+    g.beginPath(); g.moveTo(pad.l, Y(v) + 0.5); g.lineTo(w - pad.r, Y(v) + 0.5); g.stroke();
+    g.textAlign = 'right'; g.fillText(String(v), pad.l - 4, Y(v) + 3);
+  }
+  g.textAlign = 'center';
+  for (const v of niceTicks(0, tEnd, 5)) g.fillText(`${v}`, X(v), h - 4);
+  g.strokeStyle = css('--axis'); g.beginPath(); g.moveTo(pad.l, h - pad.b + 0.5); g.lineTo(w - pad.r, h - pad.b + 0.5); g.stroke();
+  for (const e of S.events) {               // shaded intervals of the events of this chart
+    if (!(c.def.events || []).includes(e.kind)) continue;
+    const x0 = X(e.start), x1 = Math.max(X(e.end), x0 + 1.5);
+    g.globalAlpha = 0.22; g.fillStyle = css(KIND[e.kind].color);
+    g.fillRect(x0, pad.t, x1 - x0, h - pad.t - pad.b); g.globalAlpha = 1;
+  }
+  if (c.lo < 0) {                             // building surface
+    g.strokeStyle = css('--v-collision'); g.lineWidth = 1;
+    g.beginPath(); g.moveTo(pad.l, Y(0) + 0.5); g.lineTo(w - pad.r, Y(0) + 0.5); g.stroke();
+  }
+  for (const [v, label] of c.def.hlines || []) {
+    g.setLineDash([4, 3]); g.strokeStyle = css('--text-secondary');
+    g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); g.setLineDash([]);
+  }
+  const step = Math.max(1, Math.floor(N / (2 * w)));
+  const line = (key, color, dash) => {
+    g.strokeStyle = color; g.lineWidth = dash ? 1.2 : 2; g.setLineDash(dash ? [3, 3] : []);
+    g.beginPath(); let pen = false;
+    for (let i = 0; i < N; i += step) {
+      const v = F[key][i]; if (!Number.isFinite(v)) { pen = false; continue; }
+      if (pen) g.lineTo(X(F.t[i]), Y(v)); else { g.moveTo(X(F.t[i]), Y(v)); pen = true; }
+    }
+    g.stroke(); g.setLineDash([]);
+  };
+  for (const [, key] of c.def.dashed || []) line(key, css('--text-secondary'), true);
+  for (const [, key, color] of c.def.series) line(key, css(color), false);
+  g.strokeStyle = css('--text-primary'); g.lineWidth = 1;
+  g.beginPath(); g.moveTo(X(tNow) + 0.5, pad.t); g.lineTo(X(tNow) + 0.5, h - pad.b); g.stroke();
+  c.X = X; c.w = w;
+}
+for (const c of charts) {
+  const toT = (ev) => {
+    const r = c.canvas.getBoundingClientRect();
+    return Math.min(Math.max((ev.clientX - r.left - pad.l) / (r.width - pad.l - pad.r), 0), 1) * tEnd;
+  };
+  c.canvas.addEventListener('mousemove', ev => {
+    const t = toT(ev), i = indexAt(t);
+    const rows = [`t = ${F.t[i].toFixed(2)} s`].concat(
+      c.def.series.map(([n, k]) => `${n}: ${fmt(F[k][i], 2)}`),
+      (c.def.dashed || []).map(([n, k]) => `${n}: ${fmt(F[k][i], 2)}`));
+    c.tip.innerHTML = rows.join('<br>'); c.tip.style.display = 'block';
+    const r = c.canvas.getBoundingClientRect();
+    const x = ev.clientX - r.left;
+    c.tip.style.left = `${Math.min(x + 10, r.width - 150)}px`; c.tip.style.top = '20px';
+  });
+  c.canvas.addEventListener('mouseleave', () => { c.tip.style.display = 'none'; });
+  c.canvas.addEventListener('click', ev => { seek(toT(ev)); });
+}
+
+// ------------------------------------------------------------------ playback
+let t = 0, playing = false, lastFrame = null;
+const slider = document.getElementById('slider');
+const playBtn = document.getElementById('play');
+function seek(x) { t = Math.min(Math.max(x, 0), tEnd); render(true); }
+slider.addEventListener('input', () => { seek(slider.value * tEnd); });
+playBtn.addEventListener('click', () => {
+  if (!playing && t >= tEnd) t = 0;
+  playing = !playing; playBtn.textContent = playing ? 'Pause' : 'Play'; lastFrame = null;
+});
+document.getElementById('exag').addEventListener('change', e => { exag = +e.target.value; fillTrail(); render(true); });
+document.getElementById('uavscale').addEventListener('change', e => { uavScale = +e.target.value; render(true); });
+const bind = (id, obj) => document.getElementById(id).addEventListener('change', e => { obj.visible = e.target.checked; });
+bind('l-buildings', buildings); bind('l-ref', refTube); bind('l-ctrl', ctrlGroup); bind('l-vec', vecGroup);
+bind('l-safety', safetyGroup);
+document.getElementById('l-trail').addEventListener('change', e => { trail.visible = e.target.checked; });
+document.getElementById('l-metrics').addEventListener('change', e => {
+  document.getElementById('metrics').style.display = e.target.checked ? 'block' : 'none'; });
+const camSel = document.getElementById('camera');
+let prevUav = null;
+
+const p0 = vec(F.p, 0);
+const FOLLOW_OFFSET = new THREE.Vector3(-45, -60, 30);
+camera.position.set(p0[0] + FOLLOW_OFFSET.x, p0[1] + FOLLOW_OFFSET.y, p0[2] + FOLLOW_OFFSET.z);
+controls.target.set(...p0);
+
+function placeUav(s) {
+  const pos = new THREE.Vector3(...s.pr.map((r, a) => r + exag * (s.p[a] - r)));
+  uavHolder.position.copy(pos);
+  const zb = new THREE.Vector3(...s.thr).normalize();
+  const h = THREE.MathUtils.degToRad(s.heading);
+  const fwd = new THREE.Vector3(Math.sin(h), Math.cos(h), 0);
+  const xb = fwd.clone().sub(zb.clone().multiplyScalar(fwd.dot(zb))).normalize();
+  const yb = new THREE.Vector3().crossVectors(zb, xb);
+  uav.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xb, yb, zb));
+  uav.scale.setScalar(uavScale);
+  ghost.position.set(...s.pr); ghost.scale.setScalar(0.25 * uavScale);
+  // Velocity triangle: ground = air + wind, drawn 2 m per m/s.
+  const k = 2.0, vg = new THREE.Vector3(...s.v), w = new THREE.Vector3(...M.wind_true);
+  const va = vg.clone().sub(w);
+  const put = (arrow, from, vecv) => {
+    const len = vecv.length() * k; arrow.visible = len > 0.5;
+    if (!arrow.visible) return;
+    arrow.position.copy(from); arrow.setDirection(vecv.clone().normalize());
+    arrow.setLength(len, Math.min(6, 0.25 * len), Math.min(3, 0.12 * len));
+  };
+  put(arrows.ground, pos, vg); put(arrows.air, pos, va);
+  put(arrows.wind, pos.clone().add(va.clone().multiplyScalar(k)), w);
+  return pos;
+}
+function updateScene(tt) {
+  const s = stateAt(tt);
+  const pos = placeUav(s);
+  // X-ray: buildings turn translucent while the UAV is inside one, so that it stays visible.
+  const xray = s.active.some(e => e.kind === 'collision');
+  if (xray !== !!buildings.userData.xray) {
+    buildings.userData.xray = xray;
+    Object.assign(buildings.material, {transparent: xray, opacity: xray ? 0.35 : 1.0, depthWrite: !xray});
+    buildings.material.needsUpdate = true;
+  }
+  if (trail.geometry && trail.geometry.index) {
+    const seg = Math.floor(trailCum[s.i] * TRAIL_SEG);
+    trail.geometry.setDrawRange(0, seg * TRAIL_RADIAL * 6);
+  }
+  return {s, pos};
+}
+function render(force) {
+  const {s, pos} = updateScene(t);
+  const mode = camSel.value;
+  if (mode === 'follow') {
+    if (prevUav) { const d = pos.clone().sub(prevUav); camera.position.add(d); }
+    controls.target.copy(pos);
+  } else if (mode === 'top') {
+    camera.position.set(pos.x, pos.y - 1, pos.z + 650); controls.target.copy(pos);
+  }
+  prevUav = pos.clone();
+  slider.value = t / tEnd;
+  document.getElementById('tlabel').textContent = `${t.toFixed(2)} / ${tEnd.toFixed(2)} s`;
+  updateHud(s);
+  for (const c of charts) drawChart(c, t);
+}
+camSel.addEventListener('change', () => {
+  if (camSel.value === 'orbit') { controls.target.set(cx, cy, 0); camera.position.set(cx - 0.55 * span, cy - 0.75 * span, 0.6 * span); }
+  if (camSel.value === 'follow' && prevUav) { camera.position.copy(prevUav.clone().add(FOLLOW_OFFSET)); }
+  render(true);
+});
+function applyTheme() {
+  scene.background = new THREE.Color(css('--sky'));
+  ground.material.color.set(css('--ground'));
+  buildings.material.color.set(css('--building'));
+  if (trail.material) trail.material.color.set(css('--series-2'));
+}
+applyTheme();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { applyTheme(); render(true); });
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); render(true);
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ------------------------------------------------------------------ video
+// Deterministic video frames: a second renderer and camera of fixed size draw
+// the scene at time tt; the 3-D image is composed on a 2-D canvas with an
+// overlay (flight data, legend, mini-map with wind, progress, attribution).
+// Used by the "Record video" button and by `uavwindsim video`, which calls
+// window.uavwindsim.frame(t, options) frame by frame.
+const VIDEO = {renderer: null, camera: null, canvas: null, ctx: null, w: 0, h: 0, minimap: null, exportOnly: false};
+function videoSetup(w, h) {
+  if (!VIDEO.renderer) {
+    VIDEO.renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+    VIDEO.renderer.setPixelRatio(1);
+    VIDEO.camera = new THREE.PerspectiveCamera(50, 16 / 9, 1, 20000);
+    VIDEO.camera.up.set(0, 0, 1);
+    VIDEO.canvas = document.createElement('canvas');
+    VIDEO.ctx = VIDEO.canvas.getContext('2d');
+  }
+  if (VIDEO.w !== w || VIDEO.h !== h) {
+    VIDEO.renderer.setSize(w, h, false);
+    VIDEO.canvas.width = w; VIDEO.canvas.height = h;
+    VIDEO.camera.aspect = w / h; VIDEO.camera.updateProjectionMatrix();
+    VIDEO.w = w; VIDEO.h = h; VIDEO.minimap = null;
+  }
+}
+function flightDir(tt, half = 4) {
+  // Horizontal direction of the reference between tt - half and tt + half
+  // (smooth camera turns; falls back to the start-goal direction when hovering).
+  const a = stateAt(Math.max(0, tt - half)).pr, b = stateAt(Math.min(tEnd, tt + half)).pr;
+  let dx = b[0] - a[0], dy = b[1] - a[1], n = Math.hypot(dx, dy);
+  if (n < 1) {
+    const g = D.control_points[D.control_points.length - 1], s0 = D.control_points[0];
+    dx = g[0] - s0[0]; dy = g[1] - s0[1]; n = Math.hypot(dx, dy) || 1;
+  }
+  return [dx / n, dy / n];
+}
+function placeVideoCamera(mode, tt, pos) {
+  const cam = VIDEO.camera;
+  if (mode === 'follow') {
+    cam.position.copy(pos.clone().add(FOLLOW_OFFSET)); cam.lookAt(pos);
+  } else if (mode === 'top') {
+    cam.position.set(pos.x, pos.y - 1, pos.z + 650); cam.lookAt(pos);
+  } else if (mode === 'overview') {
+    cam.position.set(cx - 0.55 * span, cy - 0.75 * span, 0.62 * span); cam.lookAt(cx, cy, 0);
+  } else { // chase: behind and above the UAV, looking a little ahead
+    const [ux, uy] = flightDir(tt);
+    cam.position.set(pos.x - 60 * ux, pos.y - 60 * uy, pos.z + 42);
+    cam.lookAt(pos.x + 20 * ux, pos.y + 20 * uy, pos.z);
+  }
+}
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function arrow2d(c, x0, y0, x1, y1, head, color, width) {
+  const a = Math.atan2(y1 - y0, x1 - x0);
+  c.strokeStyle = color; c.fillStyle = color; c.lineWidth = width;
+  c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1 - 0.8 * head * Math.cos(a), y1 - 0.8 * head * Math.sin(a)); c.stroke();
+  c.beginPath(); c.moveTo(x1, y1);
+  c.lineTo(x1 - head * Math.cos(a - 0.45), y1 - head * Math.sin(a - 0.45));
+  c.lineTo(x1 - head * Math.cos(a + 0.45), y1 - head * Math.sin(a + 0.45)); c.closePath(); c.fill();
+}
+function buildMinimap(size) {
+  // Top view of the buildings (darker = taller) with the reference path.
+  const m = document.createElement('canvas'); m.width = m.height = size;
+  const c = m.getContext('2d');
+  c.fillStyle = '#f4f4f2'; c.fillRect(0, 0, size, size);
+  const sx = size / (dx1 - dx0), sy = size / (dy1 - dy0);
+  const nb = D.boxes.length / 6, order = [];
+  for (let i = 0; i < nb; i++) order.push(i);
+  order.sort((a, b) => D.boxes[6 * a + 5] - D.boxes[6 * b + 5]);
+  for (const i of order) {
+    const b = D.boxes.slice(6 * i, 6 * i + 6);
+    const g = Math.round(205 - 150 * Math.min(b[5] / 120, 1));
+    c.fillStyle = `rgb(${g},${g},${g})`;
+    c.fillRect((b[0] - dx0) * sx, size - (b[4] - dy0) * sy, Math.max((b[3] - b[0]) * sx, 0.6), Math.max((b[4] - b[1]) * sy, 0.6));
+  }
+  c.strokeStyle = css('--series-1'); c.lineWidth = Math.max(1, size / 180); c.globalAlpha = 0.85;
+  c.beginPath();
+  for (let i = 0; i < D.ref_curve.speed.length; i++) {
+    const x = (D.ref_curve.xyz[3 * i] - dx0) * sx, y = size - (D.ref_curve.xyz[3 * i + 1] - dy0) * sy;
+    if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  }
+  c.stroke(); c.globalAlpha = 1;
+  return m;
+}
+function drawOverlay(c, s, tt, w, h) {
+  const k = h / 720, font = 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  const textMain = '#191919', textSub = '#5b5b5b', panelBg = 'rgba(255,255,255,0.88)';
+  // Flight-data panel (top left).
+  const rows = [
+    ['Time', `${fmt(tt, 1)} / ${fmt(tEnd, 1)} s`],
+    ['Ground speed', `${fmt(s.gs)} m/s`],
+    ['Airspeed', `${fmt(s.as)} m/s (limit ${fmt(M.limits.airspeed_max, 0)})`],
+    ['Vertical speed', `${fmt(s.vz)} m/s`],
+    ['Altitude', `${fmt(s.p[2])} m`],
+    ['Tilt', `${fmt(s.tilt)}° (limit ${fmt(M.vehicle.max_tilt_deg, 0)}°)`],
+    ['Tracking error', `${fmt(s.err, 2)} m`],
+    ['Distance to buildings', s.clr < 0 ? `inside (${fmt(-s.clr)} m deep)` : `${fmt(s.clr)} m`],
+  ];
+  if (S.events.length) {
+    const so_far = S.events.filter(e => e.start <= tt);
+    const n = k => so_far.filter(e => k.includes(e.kind)).length;
+    rows.push(['Violations so far', `${n(['collision'])} coll. · ${n(['clearance'])} zone · ${n(['altitude_low', 'altitude_high'])} alt.`]);
+  }
+  const pw = 330 * k, lh = 21 * k, ph = (62 + rows.length * 21 + 8) * k, x0 = 16 * k, y0 = 16 * k;
+  c.fillStyle = panelBg; roundRect(c, x0, y0, pw, ph, 10 * k); c.fill();
+  c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  c.fillStyle = textMain; c.font = `600 ${17 * k}px ${font}`;
+  c.fillText(M.label || M.name, x0 + 14 * k, y0 + 26 * k, pw - 28 * k);
+  c.fillStyle = textSub; c.font = `${13 * k}px ${font}`;
+  const wtxt = wspeed > 0 ? `Wind ${wspeed.toFixed(1)} m/s from ${wfrom.toFixed(0)}°` : 'No wind';
+  c.fillText(`${wtxt} · T_ref ${M.t_ref.toFixed(1)} s`, x0 + 14 * k, y0 + 47 * k, pw - 28 * k);
+  c.font = `${14 * k}px ${font}`;
+  rows.forEach(([key, val], i) => {
+    const y = y0 + (72 + i * 21) * k;
+    c.fillStyle = textSub; c.textAlign = 'left'; c.fillText(key, x0 + 14 * k, y);
+    c.fillStyle = textMain; c.textAlign = 'right'; c.fillText(val, x0 + pw - 14 * k, y);
+  });
+  c.textAlign = 'left';
+  // Legend (bottom left).
+  const items = [['--series-1', 'ground velocity'], ['--series-7', 'air velocity'], ['--series-6', 'wind'],
+                 ['--series-2', 'flown path'], ['#338ced', 'MTSOS reference (darker = faster)']];
+  const seen = new Set();
+  for (const e of S.events) {
+    const lab = {collision: 'collision', clearance: 'in clearance zone', altitude_low: 'outside altitude band',
+                 altitude_high: 'outside altitude band', outside_domain: 'outside map'}[e.kind];
+    if (!seen.has(lab)) { seen.add(lab); items.push([KIND[e.kind].color, `path ${lab}`]); }
+  }
+  const lw = 282 * k, lhh = (items.length * 20 + 16) * k, ly = h - 34 * k - lhh;
+  c.fillStyle = panelBg; roundRect(c, x0, ly, lw, lhh, 8 * k); c.fill();
+  c.font = `${13 * k}px ${font}`;
+  items.forEach(([col, label], i) => {
+    const y = ly + (22 + i * 20) * k;
+    c.fillStyle = col.startsWith('--') ? css(col) : col;
+    c.fillRect(x0 + 12 * k, y - 10 * k, 18 * k, 8 * k);
+    c.fillStyle = textMain; c.fillText(label, x0 + 38 * k, y);
+  });
+  // Mini-map with position, north and wind (top right).
+  const ms = Math.round(210 * k), mx = w - ms - 16 * k, my = 16 * k;
+  if (!VIDEO.minimap || VIDEO.minimap.width !== ms) VIDEO.minimap = buildMinimap(ms);
+  c.fillStyle = panelBg; roundRect(c, mx - 6 * k, my - 6 * k, ms + 12 * k, ms + 40 * k, 8 * k); c.fill();
+  c.drawImage(VIDEO.minimap, mx, my);
+  c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 1; c.strokeRect(mx, my, ms, ms);
+  const sx = ms / (dx1 - dx0), sy = ms / (dy1 - dy0);
+  c.strokeStyle = css('--series-2'); c.lineWidth = 2.2 * k; c.beginPath();
+  for (let i = 0; i <= s.i; i += 2) {
+    const x = mx + (F.p[3 * i] - dx0) * sx, y = my + ms - (F.p[3 * i + 1] - dy0) * sy;
+    if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  }
+  c.stroke();
+  const px = mx + (s.p[0] - dx0) * sx, py = my + ms - (s.p[1] - dy0) * sy;
+  c.fillStyle = css('--series-2'); c.strokeStyle = '#ffffff'; c.lineWidth = 2 * k;
+  c.beginPath(); c.arc(px, py, 5 * k, 0, 2 * Math.PI); c.fill(); c.stroke();
+  c.fillStyle = textMain; c.font = `600 ${12 * k}px ${font}`; c.textAlign = 'center';
+  arrow2d(c, mx + 14 * k, my + 30 * k, mx + 14 * k, my + 12 * k, 7 * k, textMain, 1.6 * k);
+  c.fillText('N', mx + 14 * k, my + 42 * k);
+  c.textAlign = 'left'; c.font = `${12 * k}px ${font}`;
+  const wy = my + ms + 22 * k;
+  if (wspeed > 0) {
+    const ux = M.wind_true[0] / wspeed, uy = M.wind_true[1] / wspeed, cxw = mx + 20 * k;
+    arrow2d(c, cxw - 11 * k * ux, wy - 6 * k + 11 * k * uy, cxw + 11 * k * ux, wy - 6 * k - 11 * k * uy, 7 * k, css('--series-6'), 2.4 * k);
+    c.fillStyle = textMain; c.fillText(`wind ${wspeed.toFixed(1)} m/s`, mx + 40 * k, wy - 2 * k);
+  } else { c.fillStyle = textMain; c.fillText('no wind', mx + 6 * k, wy - 2 * k); }
+  for (const e of S.events) {
+    c.fillStyle = css(KIND[e.kind].color); c.strokeStyle = '#ffffff'; c.lineWidth = 1.2 * k;
+    c.beginPath(); c.arc(mx + (e.p[0] - dx0) * sx, my + ms - (e.p[1] - dy0) * sy, 3.6 * k, 0, 2 * Math.PI);
+    c.fill(); c.stroke();
+  }
+  // Banner of the violations in progress (top centre).
+  const banners = [];
+  const T = S.thresholds;
+  for (const kind of ['collision', 'clearance', 'altitude_high', 'altitude_low', 'outside_domain']) {
+    if (!s.active.some(e => e.kind === kind)) continue;
+    if (kind === 'clearance' && s.active.some(e => e.kind === 'collision')) continue;
+    const text = {
+      collision: s.clr < 0 ? `COLLISION · ${fmt(-s.clr)} m inside a building`
+                           : `COLLISION · ${fmt(s.clr, 2)} m to a building (vehicle radius ${fmt(T.vehicle_radius_m, 1)} m)`,
+      clearance: `CLEARANCE ZONE · ${fmt(s.clr)} m to a building (minimum ${fmt(T.clearance_m, 0)} m)`,
+      altitude_high: `ALTITUDE · ${fmt(s.p[2])} m (maximum ${fmt(T.altitude_max_m, 0)} m)`,
+      altitude_low: `ALTITUDE · ${fmt(s.p[2])} m (minimum ${fmt(T.altitude_min_m, 0)} m)`,
+      outside_domain: 'OUTSIDE THE MAP',
+    }[kind];
+    banners.push([{collision: '#c8302f', clearance: '#9a6700'}[kind] || '#c2185b', `⚠ ${text}`]);
+  }
+  c.font = `600 ${16 * k}px ${font}`; c.textAlign = 'center';
+  banners.forEach(([col, text], i) => {
+    const tw = c.measureText(text).width + 36 * k, bh = 34 * k, bx = w / 2 - tw / 2, byy = (16 + i * 42) * k;
+    c.fillStyle = col; roundRect(c, bx, byy, tw, bh, 8 * k); c.fill();
+    c.fillStyle = '#ffffff'; c.fillText(text, w / 2, byy + 23 * k);
+  });
+  c.textAlign = 'left';
+  // Progress bar and footer.
+  const by = h - 14 * k;
+  c.fillStyle = 'rgba(255,255,255,0.75)'; c.fillRect(0, by - 6 * k, w, 20 * k);
+  c.fillStyle = 'rgba(0,0,0,0.15)'; c.fillRect(16 * k, by - 1 * k, w - 32 * k, 4 * k);
+  c.fillStyle = css('--series-2'); c.fillRect(16 * k, by - 1 * k, (w - 32 * k) * tt / tEnd, 4 * k);
+  for (const e of S.events) {
+    c.fillStyle = css(KIND[e.kind].color);
+    const x0 = 16 * k + (w - 32 * k) * e.start / tEnd;
+    c.fillRect(x0, by - 3 * k, Math.max((w - 32 * k) * (e.end - e.start) / tEnd, 2 * k), 8 * k);
+  }
+  const foot = [`UAV drawn ×${uavScale}` + (exag !== 1 ? `, tracking error ×${exag}` : ''), 'uavwindsim'];
+  if (M.attribution) foot.unshift(`Buildings © ${M.attribution.replace(/^©\s*/, '')} (ODbL)`);
+  c.font = `${11 * k}px ${font}`; c.textAlign = 'right';
+  const ftxt = foot.join(' · '), fw = c.measureText(ftxt).width;
+  c.fillStyle = panelBg; roundRect(c, w - 24 * k - fw, by - 25 * k, fw + 16 * k, 20 * k, 5 * k); c.fill();
+  c.fillStyle = textSub; c.fillText(ftxt, w - 16 * k, by - 11 * k);
+  c.textAlign = 'left';
+}
+function videoFrame(tt, o = {}) {
+  const w = Math.round(o.width || 1280), h = Math.round(o.height || 720);
+  videoSetup(w, h);
+  if (o.exag !== undefined && +o.exag !== exag) { exag = +o.exag; fillTrail(); }
+  if (o.uavScale !== undefined) uavScale = +o.uavScale;
+  if (o.exportOnly !== undefined) VIDEO.exportOnly = !!o.exportOnly;
+  tt = Math.min(Math.max(+tt, 0), tEnd);
+  const {s, pos} = updateScene(tt);
+  placeVideoCamera(o.camera || 'chase', tt, pos);
+  VIDEO.renderer.render(scene, VIDEO.camera);
+  VIDEO.ctx.drawImage(VIDEO.renderer.domElement, 0, 0, w, h);
+  drawOverlay(VIDEO.ctx, s, tt, w, h);
+  return VIDEO.canvas;
+}
+window.uavwindsim = {
+  ready: true, duration: tEnd, name: M.name,
+  frame: (tt, o = {}) => videoFrame(tt, o).toDataURL(o.format === 'png' ? 'image/png' : 'image/jpeg',
+                                                     o.quality || 0.92),
+};
+// In-browser recording (MediaRecorder): real-time capture of the video frames.
+const recBtn = document.getElementById('rec');
+let recording = null;
+recBtn.addEventListener('click', async () => {
+  if (recording) { recording.stop = true; return; }
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) {
+    recBtn.textContent = 'Recording not supported'; return;
+  }
+  const speed = +document.getElementById('speed').value, mode = document.getElementById('reccam').value;
+  videoSetup(1280, 720);
+  videoFrame(0, {camera: mode});
+  const stream = VIDEO.canvas.captureStream(30);
+  const mime = ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm']
+    .find(m => MediaRecorder.isTypeSupported(m)) || '';
+  const rec = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: 8e6} : {});
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+  recording = {stop: false};
+  playing = false; playBtn.textContent = 'Play';
+  rec.start(250);
+  const total = tEnd / speed + 1.0, start = performance.now();
+  await new Promise(resolve => {
+    function step() {
+      const el = (performance.now() - start) / 1000;
+      videoFrame(Math.min(el * speed, tEnd), {camera: mode});
+      recBtn.textContent = `Stop (${Math.min(100, Math.round(100 * el / total))} %)`;
+      if (recording.stop || el >= total) resolve(); else requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  rec.stop(); await stopped;
+  const type = rec.mimeType || mime || 'video/webm';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(chunks, {type}));
+  a.download = `${M.name}.${type.includes('mp4') ? 'mp4' : 'webm'}`;
+  document.body.appendChild(a); a.click(); a.remove();
+  recording = null; recBtn.textContent = 'Record video';
+  render(true);
+});
+function frame(ts) {
+  if (playing) {
+    if (lastFrame !== null) t += (ts - lastFrame) / 1000 * (+document.getElementById('speed').value);
+    lastFrame = ts;
+    if (t >= tEnd) { t = tEnd; playing = false; playBtn.textContent = 'Play'; }
+    render();
+  }
+  controls.update();
+  if (!VIDEO.exportOnly) renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+{
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has('cam')) { camSel.value = h.get('cam'); camSel.dispatchEvent(new Event('change')); }
+  if (h.has('exag')) { const e = document.getElementById('exag'); e.value = h.get('exag'); exag = +e.value; fillTrail(); }
+  if (h.has('t')) { prevUav = null; t = Math.min(Math.max(+h.get('t'), 0), tEnd); }
+  if (h.has('t') && camSel.value === 'follow') {
+    const s = stateAt(t); const pos = new THREE.Vector3(...s.p);
+    camera.position.copy(pos.clone().add(FOLLOW_OFFSET)); controls.target.copy(pos);
+  }
+}
+render(true);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

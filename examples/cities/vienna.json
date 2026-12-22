@@ -1,0 +1,223 @@
+{
+  "name": "vienna_W_5mps",
+  "environment": {
+    "city": "vienna"
+  },
+  "path": {
+    "control_points": [
+      [
+        19.5,
+        19.5,
+        5.0
+      ],
+      [
+        70.3021,
+        71.6132,
+        27.2874
+      ],
+      [
+        97.0,
+        99.0,
+        39.0
+      ],
+      [
+        125.16,
+        127.407,
+        39.247
+      ],
+      [
+        296.84,
+        300.593,
+        40.753
+      ],
+      [
+        325.0,
+        329.0,
+        41.0
+      ],
+      [
+        350.2851,
+        359.9946,
+        41.0
+      ],
+      [
+        439.3285,
+        469.1446,
+        41.0
+      ],
+      [
+        449.0,
+        481.0,
+        41.0
+      ],
+      [
+        449.0,
+        496.3,
+        41.0
+      ],
+      [
+        449.0,
+        499.7,
+        41.0
+      ],
+      [
+        449.0,
+        515.0,
+        41.0
+      ],
+      [
+        458.0759,
+        527.3174,
+        41.0
+      ],
+      [
+        464.4,
+        535.9,
+        41.0
+      ],
+      [
+        477.0,
+        553.0,
+        41.0
+      ],
+      [
+        492.0195,
+        568.0195,
+        41.0
+      ],
+      [
+        756.7157,
+        832.7157,
+        41.0
+      ],
+      [
+        785.0,
+        861.0,
+        41.0
+      ],
+      [
+        820.9975,
+        877.4039,
+        35.0764
+      ],
+      [
+        921.1916,
+        923.062,
+        18.5887
+      ],
+      [
+        943.0,
+        933.0,
+        15.0
+      ],
+      [
+        956.5,
+        952.8,
+        11.4
+      ],
+      [
+        971.4855,
+        974.7787,
+        7.4039
+      ],
+      [
+        973.0,
+        977.0,
+        7.0
+      ],
+      [
+        975.475,
+        977.675,
+        6.1
+      ],
+      [
+        978.5,
+        978.5,
+        5.0
+      ]
+    ]
+  },
+  "wind": {
+    "enu_mps": [
+      5.0,
+      9.184850993605148e-16,
+      0.0
+    ]
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5,
+    "mode": "reference",
+    "overrides": {}
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "acceleration_feedforward": true,
+    "drag_compensation": true,
+    "wind_estimate": "planned",
+    "drag_model_scale": 1.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5,
+    "stop_on_collision": false
+  },
+  "metadata": {
+    "city": {
+      "key": "vienna",
+      "name": "Vienna",
+      "country": "Austria",
+      "continent": "Europe",
+      "district": "Innere Stadt: Stephansplatz, Graben",
+      "lat": 48.2085,
+      "lon": 16.373
+    },
+    "wind": {
+      "from": "W",
+      "speed_mps": 5.0
+    },
+    "path": "example path from uavwindsim.planning.plan_example_path (not an optimised path)",
+    "planner": {
+      "grid_cells": 528,
+      "expansions": 18047,
+      "corners": 8,
+      "control_points": 26,
+      "polyline_length_m": 1388.38,
+      "rounding_iterations": 1,
+      "cell_m": 2.0,
+      "margin_m": 1.0,
+      "vertical_weight": 3.0
+    },
+    "map_source": "Overture Maps Foundation, buildings theme (building, building_part), release 2026-12-16.0",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "data_licence": "ODbL-1.0"
+  }
+}

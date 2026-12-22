@@ -1,0 +1,358 @@
+{
+  "name": "warsaw_W_5mps",
+  "environment": {
+    "city": "warsaw"
+  },
+  "path": {
+    "control_points": [
+      [
+        19.5,
+        19.5,
+        5.0
+      ],
+      [
+        168.8993,
+        174.4498,
+        23.5015
+      ],
+      [
+        181.0,
+        187.0,
+        25.0
+      ],
+      [
+        198.1,
+        190.6,
+        25.9
+      ],
+      [
+        211.1333,
+        193.3438,
+        26.586
+      ],
+      [
+        219.0,
+        195.0,
+        27.0
+      ],
+      [
+        226.2,
+        198.6,
+        27.0
+      ],
+      [
+        227.8,
+        199.4,
+        27.0
+      ],
+      [
+        235.0,
+        203.0,
+        27.0
+      ],
+      [
+        241.5765,
+        207.6422,
+        27.0
+      ],
+      [
+        272.4,
+        229.4,
+        27.0
+      ],
+      [
+        303.0,
+        251.0,
+        27.0
+      ],
+      [
+        324.4251,
+        281.7227,
+        27.0
+      ],
+      [
+        401.5042,
+        392.2514,
+        27.0
+      ],
+      [
+        409.0,
+        403.0,
+        27.0
+      ],
+      [
+        421.6,
+        406.6,
+        27.0
+      ],
+      [
+        424.4,
+        407.4,
+        27.0
+      ],
+      [
+        437.0,
+        411.0,
+        27.0
+      ],
+      [
+        450.0907,
+        410.405,
+        27.0
+      ],
+      [
+        469.3121,
+        409.5313,
+        27.0
+      ],
+      [
+        481.0,
+        409.0,
+        27.0
+      ],
+      [
+        491.8,
+        413.5,
+        27.0
+      ],
+      [
+        494.2,
+        414.5,
+        27.0
+      ],
+      [
+        505.0,
+        419.0,
+        27.0
+      ],
+      [
+        513.5356,
+        427.0021,
+        27.0
+      ],
+      [
+        651.7052,
+        556.5361,
+        27.0
+      ],
+      [
+        665.0,
+        569.0,
+        27.0
+      ],
+      [
+        682.1,
+        575.3,
+        27.0
+      ],
+      [
+        685.9,
+        576.7,
+        27.0
+      ],
+      [
+        703.0,
+        583.0,
+        27.0
+      ],
+      [
+        712.0358,
+        598.8126,
+        27.6454
+      ],
+      [
+        742.202,
+        651.6035,
+        29.8001
+      ],
+      [
+        759.0,
+        681.0,
+        31.0
+      ],
+      [
+        780.6,
+        707.1,
+        31.0
+      ],
+      [
+        785.4,
+        712.9,
+        31.0
+      ],
+      [
+        807.0,
+        739.0,
+        31.0
+      ],
+      [
+        834.2235,
+        759.1656,
+        31.0
+      ],
+      [
+        903.1166,
+        810.1975,
+        31.0
+      ],
+      [
+        915.0,
+        819.0,
+        31.0
+      ],
+      [
+        924.0,
+        830.7,
+        30.1
+      ],
+      [
+        926.0,
+        833.3,
+        29.9
+      ],
+      [
+        935.0,
+        845.0,
+        29.0
+      ],
+      [
+        939.3857,
+        858.9311,
+        26.6782
+      ],
+      [
+        967.3765,
+        947.8429,
+        11.8595
+      ],
+      [
+        969.0,
+        953.0,
+        11.0
+      ],
+      [
+        969.0,
+        958.4,
+        10.1
+      ],
+      [
+        969.0,
+        962.8255,
+        9.3624
+      ],
+      [
+        969.0,
+        965.0,
+        9.0
+      ],
+      [
+        969.9,
+        966.8,
+        8.1
+      ],
+      [
+        970.1,
+        967.2,
+        7.9
+      ],
+      [
+        971.0,
+        969.0,
+        7.0
+      ],
+      [
+        972.3721,
+        970.695,
+        6.6771
+      ],
+      [
+        979.5,
+        979.5,
+        5.0
+      ]
+    ]
+  },
+  "wind": {
+    "enu_mps": [
+      5.0,
+      9.184850993605148e-16,
+      0.0
+    ]
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5,
+    "mode": "reference",
+    "overrides": {}
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "acceleration_feedforward": true,
+    "drag_compensation": true,
+    "wind_estimate": "planned",
+    "drag_model_scale": 1.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5,
+    "stop_on_collision": false
+  },
+  "metadata": {
+    "city": {
+      "key": "warsaw",
+      "name": "Warsaw",
+      "country": "Poland",
+      "continent": "Europe",
+      "district": "Śródmieście: Palace of Culture and Science, Rondo ONZ",
+      "lat": 52.2319,
+      "lon": 21.0067
+    },
+    "wind": {
+      "from": "W",
+      "speed_mps": 5.0
+    },
+    "path": "example path from uavwindsim.planning.plan_example_path (not an optimised path)",
+    "planner": {
+      "grid_cells": 584,
+      "expansions": 4573,
+      "corners": 17,
+      "control_points": 53,
+      "polyline_length_m": 1418.7,
+      "rounding_iterations": 1,
+      "cell_m": 2.0,
+      "margin_m": 1.0,
+      "vertical_weight": 3.0
+    },
+    "map_source": "Overture Maps Foundation, buildings theme (building, building_part), release 2026-12-16.0",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "data_licence": "ODbL-1.0"
+  }
+}

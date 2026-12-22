@@ -1,0 +1,246 @@
+{
+  "name": "clearance_vienna_no_zone",
+  "environment": {
+    "city": "vienna"
+  },
+  "path": {
+    "control_points": [
+      [
+        19.5,
+        19.5,
+        5.0
+      ],
+      [
+        70.9016,
+        72.2633,
+        24.0629
+      ],
+      [
+        95.0,
+        97.0,
+        33.0
+      ],
+      [
+        119.3,
+        123.1,
+        33.9
+      ],
+      [
+        124.7,
+        128.9,
+        34.1
+      ],
+      [
+        149.0,
+        155.0,
+        35.0
+      ],
+      [
+        173.6818,
+        180.7549,
+        35.0
+      ],
+      [
+        330.2151,
+        344.0941,
+        35.0
+      ],
+      [
+        333.0,
+        347.0,
+        35.0
+      ],
+      [
+        334.8,
+        350.6,
+        35.0
+      ],
+      [
+        335.2,
+        351.4,
+        35.0
+      ],
+      [
+        337.0,
+        355.0,
+        35.0
+      ],
+      [
+        339.6343,
+        358.0431,
+        35.0
+      ],
+      [
+        445.3197,
+        480.128,
+        35.0
+      ],
+      [
+        453.0,
+        489.0,
+        35.0
+      ],
+      [
+        453.9,
+        500.7,
+        35.0
+      ],
+      [
+        454.1,
+        503.3,
+        35.0
+      ],
+      [
+        455.0,
+        515.0,
+        35.0
+      ],
+      [
+        462.0407,
+        524.3877,
+        35.0
+      ],
+      [
+        471.5,
+        537.0,
+        35.0
+      ],
+      [
+        485.0,
+        555.0,
+        35.0
+      ],
+      [
+        500.9579,
+        570.8618,
+        35.0
+      ],
+      [
+        788.6304,
+        856.8013,
+        35.0
+      ],
+      [
+        817.0,
+        885.0,
+        35.0
+      ],
+      [
+        853.3855,
+        900.5086,
+        29.0352
+      ],
+      [
+        927.0966,
+        931.9264,
+        16.9514
+      ],
+      [
+        939.0,
+        937.0,
+        15.0
+      ],
+      [
+        947.8875,
+        946.3375,
+        12.75
+      ],
+      [
+        978.5,
+        978.5,
+        5.0
+      ]
+    ]
+  },
+  "wind": {
+    "enu_mps": [
+      5.0,
+      9.184850993605148e-16,
+      0.0
+    ]
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5,
+    "mode": "kinematic_only",
+    "overrides": {}
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "acceleration_feedforward": true,
+    "drag_compensation": true,
+    "wind_estimate": "planned",
+    "drag_model_scale": 1.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5,
+    "stop_on_collision": false
+  },
+  "safety": {
+    "vehicle_radius_m": 0.5,
+    "clearance_m": null,
+    "altitude_min_m": null,
+    "altitude_max_m": null,
+    "tolerance_m": 0.01,
+    "resample": 8
+  },
+  "metadata": {
+    "city": {
+      "key": "vienna",
+      "name": "Vienna",
+      "country": "Austria",
+      "continent": "Europe",
+      "district": "Innere Stadt: Stephansplatz, Graben",
+      "lat": 48.2085,
+      "lon": 16.373
+    },
+    "map_source": "Overture Maps Foundation, buildings theme (building, building_part), release 2026-12-16.0",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "data_licence": "ODbL-1.0",
+    "wind": {
+      "from": "W",
+      "speed_mps": 5.0
+    },
+    "path": "uavwindsim.planning.plan_example_path on the buildings alone (no 5 m clearance zone; 1 m margin), flown in the map with the 5 m zone",
+    "planner": {
+      "grid_cells": 517,
+      "expansions": 15975,
+      "corners": 9,
+      "control_points": 29,
+      "polyline_length_m": 1379.61,
+      "rounding_iterations": 2,
+      "cell_m": 2.0,
+      "margin_m": 1.0,
+      "vertical_weight": 3.0
+    }
+  }
+}

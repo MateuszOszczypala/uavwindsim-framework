@@ -1,0 +1,140 @@
+{
+  "name": "collision_warsaw_direct",
+  "environment": {
+    "city": "warsaw"
+  },
+  "path": {
+    "control_points": [
+      [
+        19.5,
+        19.5,
+        5.0
+      ],
+      [
+        19.5,
+        19.5,
+        13.3333
+      ],
+      [
+        19.5,
+        19.5,
+        21.6667
+      ],
+      [
+        19.5,
+        19.5,
+        30.0
+      ],
+      [
+        339.5,
+        339.5,
+        30.0
+      ],
+      [
+        659.5,
+        659.5,
+        30.0
+      ],
+      [
+        979.5,
+        979.5,
+        30.0
+      ],
+      [
+        979.5,
+        979.5,
+        21.6667
+      ],
+      [
+        979.5,
+        979.5,
+        13.3333
+      ],
+      [
+        979.5,
+        979.5,
+        5.0
+      ]
+    ]
+  },
+  "wind": {
+    "enu_mps": [
+      5.0,
+      9.184850993605148e-16,
+      0.0
+    ]
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5,
+    "mode": "kinematic_only",
+    "overrides": {}
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "acceleration_feedforward": true,
+    "drag_compensation": true,
+    "wind_estimate": "planned",
+    "drag_model_scale": 1.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5,
+    "stop_on_collision": false
+  },
+  "safety": {
+    "vehicle_radius_m": 0.5,
+    "clearance_m": null,
+    "altitude_min_m": null,
+    "altitude_max_m": null,
+    "tolerance_m": 0.01,
+    "resample": 8
+  },
+  "metadata": {
+    "city": {
+      "key": "warsaw",
+      "name": "Warsaw",
+      "country": "Poland",
+      "continent": "Europe",
+      "district": "\u015ar\u00f3dmie\u015bcie: Palace of Culture and Science, Rondo ONZ",
+      "lat": 52.2319,
+      "lon": 21.0067
+    },
+    "map_source": "Overture Maps Foundation, buildings theme (building, building_part), release 2026-12-16.0",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "data_licence": "ODbL-1.0",
+    "wind": {
+      "from": "W",
+      "speed_mps": 5.0
+    },
+    "path": "direct route at 30 m from the start to the goal, ignoring buildings (kinematic_only: geometry not certified)"
+  }
+}

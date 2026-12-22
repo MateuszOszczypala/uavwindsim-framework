@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uavwindsim"
+version = "0.1.0"
+description = "Flight simulation of B-spline UAV trajectories in 3-D urban environments with steady wind, using wind-aware minimum-time speed optimisation (MTSOS)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Mateusz Oszczypala"}]
+keywords = ["UAV", "trajectory", "B-spline", "wind", "MTSOS", "minimum-time", "simulation", "urban air mobility"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+    "Intended Audience :: Science/Research",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "casadi>=3.6",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+cities = ["pyarrow>=14", "shapely>=2.0", "pyproj>=3.4"]
+video = ["playwright>=1.40", "imageio-ffmpeg>=0.4.9"]
+test = ["pytest>=7", "matplotlib>=3.7", "shapely>=2.0", "pyproj>=3.4"]
+
+[project.scripts]
+uavwindsim = "uavwindsim.cli:main"
+
+[project.urls]
+Repository = "https://github.com/MateuszOszczypala/uavwindsim"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+uavwindsim = ["data/cities/*.npz", "data/cities/*.json", "data/cities/*.md",
+              "viewer/*.html", "viewer/*.js", "viewer/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

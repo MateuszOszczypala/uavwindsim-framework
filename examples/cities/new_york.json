@@ -1,0 +1,403 @@
+{
+  "name": "new_york_W_5mps",
+  "environment": {
+    "city": "new_york"
+  },
+  "path": {
+    "control_points": [
+      [
+        10.5,
+        28.5,
+        5.0
+      ],
+      [
+        9.3605,
+        30.3992,
+        32.349
+      ],
+      [
+        9.0,
+        31.0,
+        41.0
+      ],
+      [
+        7.2,
+        35.5,
+        48.2
+      ],
+      [
+        5.7696,
+        39.076,
+        53.9217
+      ],
+      [
+        5.0,
+        41.0,
+        57.0
+      ],
+      [
+        5.0,
+        44.6,
+        57.9
+      ],
+      [
+        5.0,
+        45.4,
+        58.1
+      ],
+      [
+        5.0,
+        49.0,
+        59.0
+      ],
+      [
+        6.0194,
+        52.568,
+        59.0
+      ],
+      [
+        7.2,
+        56.7,
+        59.0
+      ],
+      [
+        9.0,
+        63.0,
+        59.0
+      ],
+      [
+        13.934,
+        67.3108,
+        59.0519
+      ],
+      [
+        183.9391,
+        215.8415,
+        60.8415
+      ],
+      [
+        199.0,
+        229.0,
+        61.0
+      ],
+      [
+        202.288,
+        248.7279,
+        61.0
+      ],
+      [
+        228.424,
+        405.5442,
+        61.0
+      ],
+      [
+        235.0,
+        445.0,
+        61.0
+      ],
+      [
+        244.3349,
+        483.8955,
+        61.0
+      ],
+      [
+        278.4757,
+        626.1487,
+        61.0
+      ],
+      [
+        283.0,
+        645.0,
+        61.0
+      ],
+      [
+        290.2,
+        663.0,
+        61.0
+      ],
+      [
+        296.7578,
+        679.3944,
+        61.0
+      ],
+      [
+        299.0,
+        685.0,
+        61.0
+      ],
+      [
+        304.4,
+        687.7,
+        61.0
+      ],
+      [
+        305.6,
+        688.3,
+        61.0
+      ],
+      [
+        311.0,
+        691.0,
+        61.0
+      ],
+      [
+        316.5492,
+        688.6218,
+        61.0
+      ],
+      [
+        362.5452,
+        668.9092,
+        61.0
+      ],
+      [
+        367.0,
+        667.0,
+        61.0
+      ],
+      [
+        371.5,
+        668.8,
+        61.0
+      ],
+      [
+        372.5,
+        669.2,
+        61.0
+      ],
+      [
+        377.0,
+        671.0,
+        61.0
+      ],
+      [
+        380.6444,
+        674.1831,
+        61.2768
+      ],
+      [
+        530.1199,
+        804.7377,
+        72.6294
+      ],
+      [
+        535.0,
+        809.0,
+        73.0
+      ],
+      [
+        538.6,
+        814.4,
+        73.0
+      ],
+      [
+        539.4,
+        815.6,
+        73.0
+      ],
+      [
+        543.0,
+        821.0,
+        73.0
+      ],
+      [
+        549.2757,
+        822.5689,
+        73.523
+      ],
+      [
+        556.2,
+        824.3,
+        74.1
+      ],
+      [
+        567.0,
+        827.0,
+        75.0
+      ],
+      [
+        577.8718,
+        824.4419,
+        75.0
+      ],
+      [
+        585.7,
+        822.6,
+        75.0
+      ],
+      [
+        601.0,
+        819.0,
+        75.0
+      ],
+      [
+        614.0579,
+        827.7053,
+        75.8705
+      ],
+      [
+        618.7141,
+        830.8094,
+        76.1809
+      ],
+      [
+        631.0,
+        839.0,
+        77.0
+      ],
+      [
+        640.0,
+        850.7,
+        77.9
+      ],
+      [
+        642.0,
+        853.3,
+        78.1
+      ],
+      [
+        651.0,
+        865.0,
+        79.0
+      ],
+      [
+        661.7217,
+        875.1856,
+        79.0
+      ],
+      [
+        673.0,
+        885.9,
+        79.0
+      ],
+      [
+        691.0,
+        903.0,
+        79.0
+      ],
+      [
+        713.104,
+        914.3032,
+        78.7488
+      ],
+      [
+        863.6963,
+        991.3106,
+        77.0375
+      ],
+      [
+        867.0,
+        993.0,
+        77.0
+      ],
+      [
+        869.7,
+        994.8,
+        75.2
+      ],
+      [
+        870.3,
+        995.2,
+        74.8
+      ],
+      [
+        873.0,
+        997.0,
+        73.0
+      ],
+      [
+        875.9948,
+        996.7598,
+        70.822
+      ],
+      [
+        966.5,
+        989.5,
+        5.0
+      ]
+    ]
+  },
+  "wind": {
+    "enu_mps": [
+      5.0,
+      9.184850993605148e-16,
+      0.0
+    ]
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5,
+    "mode": "reference",
+    "overrides": {}
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "acceleration_feedforward": true,
+    "drag_compensation": true,
+    "wind_estimate": "planned",
+    "drag_model_scale": 1.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5,
+    "stop_on_collision": false
+  },
+  "metadata": {
+    "city": {
+      "key": "new_york",
+      "name": "New York",
+      "country": "United States",
+      "continent": "North America",
+      "district": "Midtown Manhattan: Bryant Park, Times Square, Grand Central",
+      "lat": 40.754,
+      "lon": -73.984
+    },
+    "wind": {
+      "from": "W",
+      "speed_mps": 5.0
+    },
+    "path": "example path from uavwindsim.planning.plan_example_path (not an optimised path)",
+    "planner": {
+      "grid_cells": 701,
+      "expansions": 264988,
+      "corners": 20,
+      "control_points": 62,
+      "polyline_length_m": 1613.6,
+      "rounding_iterations": 2,
+      "cell_m": 2.0,
+      "margin_m": 1.0,
+      "vertical_weight": 3.0
+    },
+    "map_source": "Overture Maps Foundation, buildings theme (building, building_part), release 2026-12-16.0",
+    "attribution": "\u00a9 OpenStreetMap contributors, Overture Maps Foundation",
+    "data_licence": "ODbL-1.0"
+  }
+}
