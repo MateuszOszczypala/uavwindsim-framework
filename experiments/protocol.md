@@ -1,9 +1,10 @@
 # Study protocol
 
-**Version 1.1, 22 December 2026.** Version 1.0 was written before any path of the study was generated and
-before any flight. Version 1.1 was fixed after the pilot and before the main series; Section 9 lists every
-change. Section 10 lists the exploratory analyses that were added after results had been seen. All numerical settings are in
-`config.json`; this file states the rules and the analysis plan.
+**Version 1.2, 22 December 2026.** Version 1.0 was written before any path of the study was generated and
+before any flight. Version 1.1 was fixed after the pilot and before the main series. Version 1.2 was fixed after the
+results of version 1.1 were known and before the flights of the supplementary analysis S4, which it adds; Section 9
+lists every change. Section 10 lists the exploratory analyses that were added after results had been seen. All
+numerical settings are in `config.json`; this file states the rules and the analysis plan.
 
 ## 1. Questions and hypotheses
 
@@ -194,6 +195,28 @@ Checks of the pilot: V1, V2 and V3 in the forecast wind, each computed separatel
 gave bit-identical flights and metrics on all 8 paths; V1 and V2 share one reference; the curves of V2 and V3 are
 identical. Resources for the main series on four processes: about 2.5 h, 0.4 GB of memory per process and less
 than 1 GB of disk.
+
+Version 1.2, after the results of all series of version 1.1 were known and before any flight of analysis S4. Nothing in
+the earlier series was changed or repeated.
+
+7. *Supplementary analysis S4, transfer of the margin.* In S1, the speed factor 0.95 with the acceleration factor 0.6
+   left 9 of 40 flights above a limit at L3 and 34 of 40 at L4, and the factor 0.5 left 0 and 2. S1 covers one wind and
+   the 40 paths of L4. S4 asks whether the disagreement of the two models about a margin also appears on other paths and
+   in other winds.
+   - *Paths:* one per start-goal pair, path index = (city index + pair index + 3) mod 6 + 1 with indices from 0. None of
+     these 40 paths was flown at L4 before. They belong to the main series and were flown there at L3 with the unchanged
+     limits.
+   - *Factors:* 0.95 for all speeds, with 0.6 and 0.5 for all accelerations. They were chosen from S1 and stay fixed.
+   - *Winds:* forecast, 10 m/s at +30 degrees and 10 m/s at 180 degrees. *Variants:* V1 and V3, which coincide in the
+     forecast wind. V1 shows what the margin does for an unnoticed wrong forecast, V3 gives an accepted reference in
+     every wind.
+   - *Size:* 240 references and 400 distinct flights at each of L3 and L4.
+   - *Main outcome:* among the flights that pass L2 (0.1 % threshold) and exceed no limit at L3, the share that exceeds
+     at least one limit at L4, with numerator and denominator, by factor, wind and variant, and pooled with a bootstrap
+     interval as in Section 7. The unchanged limits of Section 6 are the criterion.
+   - *Also reported:* the opposite disagreement, the same counts at 5 %, the limits concerned, the number of references
+     rejected by L2, zone and altitude violations, arrivals, the smallest distance to the buildings, and the planned time
+     relative to the reference of the same path and wind with the unchanged limits.
 
 ## 10. Exploratory analyses added after results had been seen
 

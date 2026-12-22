@@ -1,5 +1,5 @@
 {
-  "protocol_version": "1.1",
+  "protocol_version": "1.2",
   "seed": 20261222,
   "cities": ["warsaw", "london", "vienna", "new_york", "chicago", "sao_paulo", "singapore", "osaka"],
   "geometry": {
@@ -126,6 +126,13 @@
     "accel_factors": [1.0, 0.9, 0.8, 0.7, 0.6, 0.5],
     "speed_factors": [1.0, 0.95],
     "sixdof_speed_factors": [0.95]
+  },
+  "transfer": {
+    "path_index_shift": 3,
+    "accel_factors": [0.6, 0.5],
+    "speed_factor": 0.95,
+    "winds": ["W10", "D+030", "D180"],
+    "variants": ["V1", "V3"]
   },
   "bootstrap": {
     "replicates": 5000,
