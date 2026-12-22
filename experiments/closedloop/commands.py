@@ -25,6 +25,12 @@ def _transfer(args) -> int:
     return 0
 
 
+def _rerun(args) -> int:
+    from . import rerun
+    print(json.dumps(rerun.run(args.workers), indent=1))
+    return 0
+
+
 def _linear(args) -> int:
     from . import linear
     print(len(linear.run(args.workers)), "predicted flights")
@@ -81,6 +87,9 @@ def register(sub) -> None:
     s = sub.add_parser("transfer", help="supplementary analysis S4: two margins on other paths and winds, L3 and L4")
     s.add_argument("--workers", type=int, default=4)
     s.set_defaults(func=_transfer)
+    s = sub.add_parser("rerun", help="repeat a part of the flights in the current environment and compare them with data/")
+    s.add_argument("--workers", type=int, default=4)
+    s.set_defaults(func=_rerun)
     s = sub.add_parser("linear", help="exploratory: predict the limit violations with the linear loop, without a flight")
     s.add_argument("--workers", type=int, default=4)
     s.set_defaults(func=_linear)

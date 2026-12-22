@@ -54,3 +54,27 @@ def test_two_by_two_table_of_the_models(flights):
                        *((f"limit:{k}:0p1", j[f"{k}_max_3"] > 1.001 * v, j[f"{k}_max_4"] > 1.001 * v) for k, v in LIMITS.items())):
         row = table.loc[name]
         assert (row.both_yes, row.only_l3, row.only_l4, row.both_no) == ((a & b).sum(), (a & ~b).sum(), (~a & b).sum(), (~a & ~b).sum()), name
+
+
+@pytest.mark.parametrize("series", ("margin", "transfer"))
+def test_paired_decisions_with_a_margin(series):
+    """Tables 9 and S19 from the peaks of the flights; the shares of S4 by the same recount."""
+    d = pd.read_csv(C.DATA_DIR / f"trials_{series}.csv.gz").query("speed_factor == 0.95")
+    if series == "margin":
+        d = d.assign(wind_id="W10", variant="V1", l2_airspeed_max=0.0)
+    index = ["accel_factor", "path_id", "wind_id", "variant"]
+    d = d[d.l2_airspeed_max <= 20 * 1.001].set_index(index)
+    a, z = d[d.model == "pointmass"], d[d.model == "sixdof"]
+    z = z.loc[a.index]
+    table = pd.read_csv(C.DATA_DIR / "results" / "model_pairs.csv", dtype={"tolerance": str}).set_index(["series", "accel_factor", "group", "decision", "tolerance"])
+    for tag, tol in (("0p1", 0.001), ("5", 0.05)):
+        over = {k: pd.DataFrame({n: x[f"{n}_max"] > (1 + tol) * v for n, v in LIMITS.items()}) for k, x in (("l3", a), ("l4", z))}
+        for accel in d.index.unique("accel_factor"):
+            for decision in ("any", *LIMITS):
+                p, q = ((x.any(axis=1) if decision == "any" else x[decision]).loc[accel] for x in (over["l3"], over["l4"]))
+                row = table.loc[(series, accel, "all", decision, tag)]
+                assert (row.both_yes, row.only_l3, row.only_l4, row.both_no) == ((p & q).sum(), (p & ~q).sum(), (~p & q).sum(), (~p & ~q).sum()), (accel, decision, tag)
+            if series == "transfer":
+                share = pd.read_csv(C.DATA_DIR / "results" / "transfer.csv").set_index(["accel_factor", "group"]).loc[(accel, "all")]
+                p, q = (x.any(axis=1).loc[accel] for x in (over["l3"], over["l4"]))
+                assert (share[f"clean_l3_{tag}"], share[f"over_l4_{tag}"]) == ((~p).sum(), (~p & q).sum())

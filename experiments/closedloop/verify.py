@@ -318,6 +318,25 @@ def loop(_=None) -> list[dict]:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "loop.json").write_text(json.dumps({f"{k}_{r['axis']}": v for r in rows for k, v in r.items() if k != "axis"},
                                               indent=1), encoding="utf-8")
+    write_csv(pd.DataFrame(attitude_loop()), OUT / "attitude_loop.csv")
+    return rows
+
+
+def attitude_loop() -> list[dict]:
+    """Poles and step response of the linear attitude loop of L4, kp / (tau_m s^3 + s^2 + kd s + kp), for the nominal
+    damping ratios of the study and of S3. The nominal ratio refers to the loop without the motor lag."""
+    from scipy import signal
+    c, rows = C.config()["sixdof"], []
+    for ratio in (c["attitude_damping_ratio"], 0.7):
+        kp = (2 * ratio / c["attitude_delay_s"]) ** 2
+        kd, tau = c["attitude_delay_s"] * kp, c["motor_time_constant_s"]
+        poles = np.roots([tau, 1.0, kd, kp])
+        pair, real = poles[poles.imag > 1e-9][0], poles[np.abs(poles.imag) <= 1e-9][0]
+        t, y = signal.step(signal.TransferFunction([kp], [tau, 1.0, kd, kp]), T=np.linspace(0, 5, 50001))
+        rows.append({"nominal_damping": ratio, "kp_per_s2": kp, "kd_per_s": kd, "pole_real_per_s": real.real, "pair_real_per_s": pair.real,
+                     "pair_imag_per_s": pair.imag, "pair_damping": -pair.real / abs(pair), "pair_frequency_radps": abs(pair),
+                     "rise_10_90_s": t[np.argmax(y >= 0.9)] - t[np.argmax(y >= 0.1)], "overshoot": y.max() - 1, "time_of_peak_s": t[y.argmax()],
+                     "settling_2pct_s": t[np.flatnonzero(np.abs(y - 1) > 0.02)[-1] + 1], "delay_s": float(np.trapezoid(1 - y, t))})
     return rows
 
 
@@ -340,9 +359,12 @@ def impact(job) -> list[dict]:
     fine = {"step": 0.001, "integrator": {"method": "RK45", "rtol": 1e-8, "atol": 1e-10}}
     cases = {"study": ({}, {}), "fast_update": ({}, fine), "damping_0.7": ({"attitude_damping_ratio": 0.7}, {}),
              "half_inertia": ({"inertia_kgm2": [0.5 * x for x in base["inertia_kgm2"]]}, {})}
+    point = None
     for model, name, change, kw in [("pointmass", "L3", {}, {})] + [("sixdof", k, *c) for k, c in cases.items()]:
         C.config()["sixdof"] = {**base, **change}
         sim, m = _fly(ref, env, curve, "planned" if v == "V1" else "true", w, model=model, **kw)
+        point = point or sim                                            # the L3 flight, compared up to the end of each other flight
+        n = min(len(point), len(sim))
         f = sim.thrust_mps2 / np.linalg.norm(sim.thrust_mps2, axis=1, keepdims=True)
         cmd = sim.thrust_cmd_mps2 / np.linalg.norm(sim.thrust_cmd_mps2, axis=1, keepdims=True)
         over = np.flatnonzero(f[:, 2] < 0)
@@ -350,7 +372,9 @@ def impact(job) -> list[dict]:
                      "tilt_max_deg": np.degrees(np.arccos(f[:, 2].min())), "tilt_command_max_deg": np.degrees(np.arccos(cmd[:, 2].min())),
                      "roll_over_s": sim.time_s[over[0]] if len(over) else np.nan,
                      "reference_altitude_m": sim.ref_position_m[over[0] if len(over) else 0, 2],
-                     **{k: m[k] for k in ("termination", "tracking_error_max_m", "path_distance_max_m", "signed_distance_min_m", "spatial_violation")}})
+                     **{k: m[k] for k in ("termination", "tracking_error_max_m", "path_distance_max_m", "signed_distance_min_m", "spatial_violation")},
+                     "common_end_s": sim.time_s[n - 1], **{f"{k}_common_error_max_m": float(np.linalg.norm((x.position_m - x.ref_position_m)[:n], axis=1).max())
+                                                           for k, x in (("l3", point), ("flight", sim))}})
     C.config()["sixdof"] = base
     return rows
 

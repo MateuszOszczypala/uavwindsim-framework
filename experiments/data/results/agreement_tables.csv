@@ -1,8 +1,10 @@
 group,decision,flights,both_no,only_l3,only_l4,both_yes
 all,zone_violation,400,388,0,2,10
+all,altitude_violation,400,397,0,3,0
 all,spatial_violation,400,385,0,5,10
 all,overlap,400,391,0,7,2
 all,arrived,400,0,3,0,397
+all,collision_free_arrival,400,2,10,0,388
 all,limit_0p1,400,0,0,0,400
 all,rejected_0p1,400,0,0,0,400
 all,limit_1,400,0,0,0,400
@@ -34,9 +36,11 @@ all,limit:downward_accel:0p1,400,36,1,152,211
 all,limit:downward_accel:1,400,36,1,160,203
 all,limit:downward_accel:5,400,47,1,177,175
 W10,zone_violation,40,40,0,0,0
+W10,altitude_violation,40,40,0,0,0
 W10,spatial_violation,40,40,0,0,0
 W10,overlap,40,40,0,0,0
 W10,arrived,40,0,0,0,40
+W10,collision_free_arrival,40,0,0,0,40
 W10,limit_0p1,40,0,0,0,40
 W10,rejected_0p1,40,0,0,0,40
 W10,limit_1,40,0,0,0,40
@@ -68,9 +72,11 @@ W10,limit:downward_accel:0p1,40,2,0,18,20
 W10,limit:downward_accel:1,40,2,0,18,20
 W10,limit:downward_accel:5,40,2,0,21,17
 W08,zone_violation,120,120,0,0,0
+W08,altitude_violation,120,120,0,0,0
 W08,spatial_violation,120,120,0,0,0
 W08,overlap,120,120,0,0,0
 W08,arrived,120,0,0,0,120
+W08,collision_free_arrival,120,0,0,0,120
 W08,limit_0p1,120,0,0,0,120
 W08,rejected_0p1,120,0,0,0,120
 W08,limit_1,120,0,0,0,120
@@ -102,9 +108,11 @@ W08,limit:downward_accel:0p1,120,9,0,49,62
 W08,limit:downward_accel:1,120,9,0,51,60
 W08,limit:downward_accel:5,120,13,0,55,52
 D+030,zone_violation,120,120,0,0,0
+D+030,altitude_violation,120,120,0,0,0
 D+030,spatial_violation,120,120,0,0,0
 D+030,overlap,120,120,0,0,0
 D+030,arrived,120,0,0,0,120
+D+030,collision_free_arrival,120,0,0,0,120
 D+030,limit_0p1,120,0,0,0,120
 D+030,rejected_0p1,120,0,0,0,120
 D+030,limit_1,120,0,0,0,120
@@ -136,9 +144,11 @@ D+030,limit:downward_accel:0p1,120,11,0,44,65
 D+030,limit:downward_accel:1,120,11,0,48,61
 D+030,limit:downward_accel:5,120,14,0,53,53
 D180,zone_violation,120,108,0,2,10
+D180,altitude_violation,120,117,0,3,0
 D180,spatial_violation,120,105,0,5,10
 D180,overlap,120,111,0,7,2
 D180,arrived,120,0,3,0,117
+D180,collision_free_arrival,120,2,10,0,108
 D180,limit_0p1,120,0,0,0,120
 D180,rejected_0p1,120,0,0,0,120
 D180,limit_1,120,0,0,0,120
@@ -170,9 +180,11 @@ D180,limit:downward_accel:0p1,120,14,1,41,64
 D180,limit:downward_accel:1,120,14,1,43,62
 D180,limit:downward_accel:5,120,18,1,48,53
 V1 positions,zone_violation,160,154,0,1,5
+V1 positions,altitude_violation,160,159,0,1,0
 V1 positions,spatial_violation,160,153,0,2,5
 V1 positions,overlap,160,155,0,4,1
 V1 positions,arrived,160,0,1,0,159
+V1 positions,collision_free_arrival,160,1,5,0,154
 V1 positions,limit_0p1,160,0,0,0,160
 V1 positions,rejected_0p1,160,0,0,0,160
 V1 positions,limit_1,160,0,0,0,160
@@ -204,9 +216,11 @@ V1 positions,limit:downward_accel:0p1,160,13,1,62,84
 V1 positions,limit:downward_accel:1,160,13,1,66,80
 V1 positions,limit:downward_accel:5,160,16,1,74,69
 V2 positions,zone_violation,160,154,0,1,5
+V2 positions,altitude_violation,160,159,0,1,0
 V2 positions,spatial_violation,160,153,0,2,5
 V2 positions,overlap,160,156,0,3,1
 V2 positions,arrived,160,0,1,0,159
+V2 positions,collision_free_arrival,160,1,4,0,155
 V2 positions,limit_0p1,160,0,0,0,160
 V2 positions,rejected_0p1,160,0,0,0,160
 V2 positions,limit_1,160,0,0,0,160
@@ -238,9 +252,11 @@ V2 positions,limit:downward_accel:0p1,160,14,0,64,82
 V2 positions,limit:downward_accel:1,160,14,0,66,80
 V2 positions,limit:downward_accel:5,160,19,0,72,69
 V3 positions,zone_violation,160,160,0,0,0
+V3 positions,altitude_violation,160,159,0,1,0
 V3 positions,spatial_violation,160,159,0,1,0
 V3 positions,overlap,160,160,0,0,0
 V3 positions,arrived,160,0,1,0,159
+V3 positions,collision_free_arrival,160,0,1,0,159
 V3 positions,limit_0p1,160,0,0,0,160
 V3 positions,rejected_0p1,160,0,0,0,160
 V3 positions,limit_1,160,0,0,0,160
@@ -272,9 +288,11 @@ V3 positions,limit:downward_accel:0p1,160,13,0,62,85
 V3 positions,limit:downward_accel:1,160,13,0,64,83
 V3 positions,limit:downward_accel:5,160,16,0,73,71
 L2 passed,zone_violation,258,258,0,0,0
+L2 passed,altitude_violation,258,255,0,3,0
 L2 passed,spatial_violation,258,255,0,3,0
 L2 passed,overlap,258,258,0,0,0
 L2 passed,arrived,258,0,3,0,255
+L2 passed,collision_free_arrival,258,0,3,0,255
 L2 passed,limit_0p1,258,0,0,0,258
 L2 passed,rejected_0p1,258,0,0,0,258
 L2 passed,limit_1,258,0,0,0,258
@@ -305,3 +323,39 @@ L2 passed,limit:upward_accel:5,258,52,8,105,93
 L2 passed,limit:downward_accel:0p1,258,28,1,96,133
 L2 passed,limit:downward_accel:1,258,28,1,98,131
 L2 passed,limit:downward_accel:5,258,31,1,110,116
+L2 failed,zone_violation,142,130,0,2,10
+L2 failed,altitude_violation,142,142,0,0,0
+L2 failed,spatial_violation,142,130,0,2,10
+L2 failed,overlap,142,133,0,7,2
+L2 failed,arrived,142,0,0,0,142
+L2 failed,collision_free_arrival,142,2,7,0,133
+L2 failed,limit_0p1,142,0,0,0,142
+L2 failed,rejected_0p1,142,0,0,0,142
+L2 failed,limit_1,142,0,0,0,142
+L2 failed,rejected_1,142,0,0,0,142
+L2 failed,limit_5,142,0,0,0,142
+L2 failed,rejected_5,142,0,0,0,142
+L2 failed,limit:airspeed:0p1,142,0,2,0,140
+L2 failed,limit:airspeed:1,142,1,1,0,140
+L2 failed,limit:airspeed:5,142,20,0,2,120
+L2 failed,limit:climb_speed:0p1,142,72,4,0,66
+L2 failed,limit:climb_speed:1,142,72,30,1,39
+L2 failed,limit:climb_speed:5,142,118,22,1,1
+L2 failed,limit:descent_speed:0p1,142,50,3,7,82
+L2 failed,limit:descent_speed:1,142,55,5,16,66
+L2 failed,limit:descent_speed:5,142,93,11,17,21
+L2 failed,limit:tangential_accel:0p1,142,0,0,0,142
+L2 failed,limit:tangential_accel:1,142,0,0,0,142
+L2 failed,limit:tangential_accel:5,142,0,0,0,142
+L2 failed,limit:normal_accel:0p1,142,4,0,12,126
+L2 failed,limit:normal_accel:1,142,4,0,12,126
+L2 failed,limit:normal_accel:5,142,9,3,17,113
+L2 failed,limit:total_accel:0p1,142,0,0,2,140
+L2 failed,limit:total_accel:1,142,0,0,2,140
+L2 failed,limit:total_accel:5,142,0,1,5,136
+L2 failed,limit:upward_accel:0p1,142,15,2,53,72
+L2 failed,limit:upward_accel:1,142,15,2,54,71
+L2 failed,limit:upward_accel:5,142,16,5,57,64
+L2 failed,limit:downward_accel:0p1,142,8,0,56,78
+L2 failed,limit:downward_accel:1,142,8,0,62,72
+L2 failed,limit:downward_accel:5,142,16,0,67,59

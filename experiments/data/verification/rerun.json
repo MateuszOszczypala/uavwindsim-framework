@@ -1,0 +1,124 @@
+{
+ "python": "3.11.18",
+ "numpy": "2.0.2",
+ "scipy": "1.13.1",
+ "casadi": "3.6.7",
+ "rotorpy": "3.0.0",
+ "flights": 326,
+ "decisions": 10604,
+ "changed_decisions": 0,
+ "changed_terminations": 0,
+ "references": 114,
+ "pointmass": {
+  "flights": 163,
+  "flights_with_changed_decision": 0,
+  "time_reference_s": {
+   "median_abs": 3.6301557315709942e-09,
+   "max_abs": 4.8303306243724364e-08
+  },
+  "tracking_error_max_m": {
+   "median_abs": 2.6016300225251143e-11,
+   "max_abs": 4.403226228077983e-09
+  },
+  "tracking_error_rms_m": {
+   "median_abs": 2.9451649452560957e-12,
+   "max_abs": 4.988187640719843e-09
+  },
+  "path_distance_max_m": {
+   "median_abs": 6.504907723581255e-12,
+   "max_abs": 3.89302989844964e-09
+  },
+  "signed_distance_min_m": {
+   "median_abs": 2.4053603553397807e-10,
+   "max_abs": 3.645324042622633e-09
+  },
+  "time_arrival_s": {
+   "median_abs": 0.0,
+   "max_abs": 1.4210854715202004e-14
+  },
+  "airspeed_max": {
+   "median_abs": 2.593491643665402e-09,
+   "max_abs": 4.991914437368905e-09
+  },
+  "tangential_accel_max": {
+   "median_abs": 2.3063684295721032e-10,
+   "max_abs": 4.331193181883464e-09
+  },
+  "normal_accel_max": {
+   "median_abs": 2.5991475638420525e-10,
+   "max_abs": 3.349221344706166e-09
+  },
+  "total_accel_max": {
+   "median_abs": 2.4937030218552536e-10,
+   "max_abs": 4.519396412661081e-09
+  },
+  "climb_speed_max": {
+   "median_abs": 2.610036631267576e-10,
+   "max_abs": 4.997835478803836e-10
+  },
+  "descent_speed_max": {
+   "median_abs": 2.014912681147507e-10,
+   "max_abs": 4.995546198927059e-10
+  },
+  "saturation_time_s": {
+   "median_abs": 0.0,
+   "max_abs": 5.551115123125783e-17
+  }
+ },
+ "sixdof": {
+  "flights": 163,
+  "flights_with_changed_decision": 0,
+  "time_reference_s": {
+   "median_abs": 3.6301557315709942e-09,
+   "max_abs": 4.8303306243724364e-08
+  },
+  "tracking_error_max_m": {
+   "median_abs": 3.1151581314503574e-11,
+   "max_abs": 4.0470325757269165e-08
+  },
+  "tracking_error_rms_m": {
+   "median_abs": 2.195048309783232e-11,
+   "max_abs": 4.7650132728449535e-09
+  },
+  "path_distance_max_m": {
+   "median_abs": 3.1468883054941443e-11,
+   "max_abs": 6.100389526864092e-09
+  },
+  "signed_distance_min_m": {
+   "median_abs": 2.885665040253116e-10,
+   "max_abs": 1.34795907769103e-08
+  },
+  "time_arrival_s": {
+   "median_abs": 0.0,
+   "max_abs": 1.4210854715202004e-14
+  },
+  "airspeed_max": {
+   "median_abs": 2.6082247472913878e-09,
+   "max_abs": 4.968605082922295e-09
+  },
+  "tangential_accel_max": {
+   "median_abs": 2.5339552678360633e-10,
+   "max_abs": 8.642153659366159e-09
+  },
+  "normal_accel_max": {
+   "median_abs": 2.8822721986898614e-10,
+   "max_abs": 1.4001342307778941e-08
+  },
+  "total_accel_max": {
+   "median_abs": 3.012878835306765e-10,
+   "max_abs": 1.2313899233618031e-08
+  },
+  "climb_speed_max": {
+   "median_abs": 2.391651321431709e-10,
+   "max_abs": 4.974411993430294e-10
+  },
+  "descent_speed_max": {
+   "median_abs": 2.3504220791892294e-10,
+   "max_abs": 1.0960705676410498e-09
+  },
+  "saturation_time_s": {
+   "median_abs": 0.0,
+   "max_abs": 7.105427357601002e-15
+  }
+ }
+}

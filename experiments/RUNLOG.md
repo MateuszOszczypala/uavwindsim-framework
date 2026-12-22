@@ -25,6 +25,14 @@ Machine: see `data/timing/machine.json`. Every command was run from `experiments
 | 16:09 | `python -m pytest tests` in the root (package) and in `experiments/` | package: 75 passed, 2 skipped (video tests, Playwright not installed for Python); experiments: 31 passed |
 | 16:10 | `python paper/build_docx.py --pdf` | manuscript, supplement and highlights, no missing value |
 | 16:56 | `python software_checks/run_checks.py` | numerical checks of the package on its own examples, no errors; ended at 17:19 |
+| 18:49 | commit `bb485f4` | protocol 1.2 with the rules, factors, paths and winds of analysis S4, pushed before its first flight |
+| 18:49 | `python -m closedloop transfer --workers 4` | analysis S4: 240 references and 800 flights (400 at L3, 400 at L4), no errors; ended at 20:11 |
+| 18:51 | `python -m closedloop verify loop` | the same values as at 10:19, and the linear attitude loop of L4 (`attitude_loop.csv`, exploratory) |
+| 20:05 | `python -m closedloop rerun --workers 4` | in a separate installation (Python 3.11.18, NumPy 2.0.2, SciPy 1.13.1, CasADi 3.6.7, RotorPy 3.0.0): 114 references and 326 flights, no decision changed; ended at 20:33 |
+| 20:12 | `python -m closedloop verify impact` | repeated because the table now holds the L3 tracking error up to the end of the lost flights; all earlier columns unchanged |
+| 20:12 | `python -m closedloop collect`, `analyse`, `figures` | tables with S4 and the paired decisions of L3 and L4; no figure changed |
+| 20:20 | `python -m pytest tests` in `experiments/` | 36 passed |
+| 20:35 | `python -m closedloop manifest`, then `python paper/build_docx.py --pdf` | manuscript, supplement and highlights, no missing value |
 
 ## Error report
 

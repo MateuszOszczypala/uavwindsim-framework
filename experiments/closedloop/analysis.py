@@ -163,7 +163,8 @@ def rates(d: pd.DataFrame, b: Blocks) -> tuple[pd.DataFrame, pd.DataFrame]:
                             **{f"limit:{n}": s[f"{n}_time_{t}_s"] > 0 for n in LIMIT_NAMES},
                             **{f"limit:{g}": (s[[f"{n}_time_{t}_s" for n in names]] > 0).any(axis=1)
                                for g, names in LIMIT_GROUPS.items()}}
-                for cond, mask in (("all", every), ("l2_pass", passed), ("l2_fail", ~passed)):
+                fixed = s["l2_pass_0p1"].astype(bool).to_numpy()       # accepted at 0.1 %, whatever the threshold at L3
+                for cond, mask in (("all", every), ("l2_pass", passed), ("l2_fail", ~passed), ("l2_pass_0p1", fixed)):
                     for name, flag in outcomes.items():
                         keys.append({"winds": ws, "variant": v, "tolerance": t, "population": cond, "outcome": name})
                         num.append(flag.astype(bool).to_numpy() & mask)
@@ -326,6 +327,70 @@ def margins() -> pd.DataFrame | None:
     return pd.DataFrame(rows)
 
 
+def model_pairs() -> pd.DataFrame | None:
+    """S1 and S4: decisions of L3 and L4 on the same reference and wind, speed factor 0.95, references that pass L2
+    at 0.1 %. ``any limit`` and every limit alone; the thresholds apply to L3 and L4."""
+    rows = []
+    for series in ("margin", "transfer"):
+        file = C.DATA_DIR / f"trials_{series}.csv.gz"
+        if not file.exists():
+            continue
+        d = pd.read_csv(file)
+        d = d[d.speed_factor == 0.95]
+        if series == "margin":
+            d = d.assign(wind_id=FORECAST, variant="V1", l2_any_limit_0p1=False)
+        x = d.set_index(["accel_factor", "wind_id", "variant", "path_id"])
+        a, z = x[x.model == "pointmass"], x[x.model == "sixdof"]
+        z = z.reindex(a.index)
+        a, z = a[~a.l2_any_limit_0p1.astype(bool)], z[~a.l2_any_limit_0p1.astype(bool)]
+        cell = pd.Series([f"{w} {v}" for _, w, v, _ in a.index], a.index)
+        for accel in sorted(a.index.unique("accel_factor"), reverse=True):
+            for group in ["all", *cell.unique()]:
+                m = (a.index.get_level_values("accel_factor") == accel) & ((cell == group) | (group == "all")).to_numpy()
+                for t in tags():
+                    for name in ("any", *LIMIT_NAMES):
+                        p, q = ((k.loc[m, f"any_limit_{t}"].astype(bool) if name == "any" else k.loc[m, f"{name}_time_{t}_s"] > 0) for k in (a, z))
+                        rows.append({"series": series, "accel_factor": accel, "group": group, "tolerance": t, "decision": name, "flights": int(m.sum()),
+                                     "both_yes": int((p & q).sum()), "only_l3": int((p & ~q).sum()), "only_l4": int((~p & q).sum()), "both_no": int((~p & ~q).sum())})
+    return pd.DataFrame(rows) if rows else None
+
+
+def transfer(main: pd.DataFrame, b: Blocks) -> pd.DataFrame | None:
+    """S4: two margins on 40 other paths in three winds, judged against the unchanged limits. ``share``: flights above a
+    limit at L4 among those that pass L2 (0.1 %) and exceed no limit at L3, by the threshold at L3 and L4."""
+    file = C.DATA_DIR / "trials_transfer.csv.gz"
+    if not file.exists():
+        return None
+    d = pd.read_csv(file)
+    base = main.set_index(["path_id", "wind_id", "variant"]).time_reference_s
+    d["extra_percent"] = 100 * (d.time_reference_s / base.loc[list(zip(d.path_id, d.wind_id, d.variant))].to_numpy() - 1)
+    index, rows = ["accel_factor", "wind_id", "variant", "path_id"], []
+    a, z = (d[d.model == m].set_index(index).sort_index() for m in ("pointmass", "sixdof"))
+    assert a.index.equals(z.index)
+    cell = a.index.get_level_values("wind_id") + " " + a.index.get_level_values("variant")
+    for accel in sorted(a.index.unique("accel_factor"), reverse=True):
+        for group in ("all", *dict.fromkeys(cell)):
+            m = (a.index.get_level_values("accel_factor") == accel) & ((cell == group) | (group == "all"))
+            p, q = a[m], z[m]
+            ok = ~p.l2_any_limit_0p1.astype(bool)
+            row = {"accel_factor": accel, "group": group, "flights": len(p), "l2_pass": int(ok.sum()), **quantiles(p.extra_percent, "extra_percent_")}
+            for t in tags():
+                clean = ok & ~p[f"any_limit_{t}"].astype(bool)
+                over = clean & q[f"any_limit_{t}"].astype(bool)
+                r = b.ratio(p.reset_index(), over, clean)
+                row |= {f"clean_l3_{t}": int(clean.sum()), f"over_l4_{t}": int(over.sum()), f"share_{t}": r["pooled"], f"share_mean_{t}": r["city_mean"],
+                        f"ci_low_{t}": r["ci_low"], f"ci_high_{t}": r["ci_high"], f"over_l3_{t}": int((ok & ~clean).sum()),
+                        f"over_l4_all_{t}": int((ok & q[f"any_limit_{t}"].astype(bool)).sum())}
+            for lv, k in (("l3", p), ("l4", q)):
+                for pop, g in (("", k[ok]), ("_l2_fail", k[~ok])):
+                    row |= {f"zone{pop}_{lv}": int((g.clearance_count > 0).sum()), f"overlap{pop}_{lv}": int((g.collision_count > 0).sum()),
+                            f"altitude{pop}_{lv}": int((g.altitude_low_count + g.altitude_high_count > 0).sum()), f"arrived{pop}_{lv}": int(g.arrived.astype(bool).sum()),
+                            f"tilt_over_90{pop}_{lv}": int((g.tilt_max_deg > 90).sum()), f"distance_min{pop}_{lv}": g.signed_distance_min_m.min(),
+                            f"tracking_error_median{pop}_{lv}": g.tracking_error_max_m.median(), f"tracking_error_max{pop}_{lv}": g.tracking_error_max_m.max()}
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def attitude() -> pd.DataFrame | None:
     """S3: L4 with other attitude dynamics against L3 on the V1 flights of the pilot paths."""
     file = C.DATA_DIR / "verification" / "attitude.csv"
@@ -402,7 +467,7 @@ def agreement(main: pd.DataFrame, six: pd.DataFrame) -> tuple[pd.DataFrame, pd.D
     j = s.join(m[[c for c in m.columns if c in s.columns]], lsuffix="_l4", rsuffix="_l3").reset_index()
     j = j[(j.status_l3 == "ok") & (j.status_l4 == "ok")]
     j["distinct"] = ~j.duplicated("key_l4")
-    decisions_ = ["zone_violation", "spatial_violation", "overlap", "arrived"] + \
+    decisions_ = ["zone_violation", "altitude_violation", "spatial_violation", "overlap", "arrived", "collision_free_arrival"] + \
         [f"{k}_{t}" for t in tags() for k in ("limit", "rejected")] + \
         [f"limit:{n}:{t}" for n in LIMIT_NAMES for t in tags()]
     for n in LIMIT_NAMES:
@@ -413,6 +478,7 @@ def agreement(main: pd.DataFrame, six: pd.DataFrame) -> tuple[pd.DataFrame, pd.D
     groups.update({f"{w}": j[j.distinct & (j.wind_id == w)] for w in C.config()["sixdof"]["winds"]})
     groups.update({f"{v} positions": j[j.variant == v] for v in VARIANTS})
     groups["L2 passed"] = j[j.distinct & j.l2_pass_0p1_l3.astype(bool)]
+    groups["L2 failed"] = j[j.distinct & ~j.l2_pass_0p1_l3.astype(bool)]
     tables, diffs = [], []
     for g, x in groups.items():
         for name in decisions_:
@@ -542,6 +608,7 @@ def run() -> dict:
               "planner_cases": cases, "planner": plan, "agreement_tables": tab, "agreement_differences": diff,
               "cities": by_city(main), "mechanism": mechanism(main), "l2_severity": l2_severity(main),
               "rates_without_sharp_bends": without_sharp_bends(main, b), "margin": margins(),
+              "model_pairs": model_pairs(), "transfer": transfer(main, b),
               "attitude": attitude(), "prediction": prediction(main),
               "rotor_saturation": rotor_saturation(joined), "roll_over": roll_over(joined)}
     for name, f in frames.items():

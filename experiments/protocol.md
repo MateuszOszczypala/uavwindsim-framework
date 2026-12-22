@@ -236,3 +236,12 @@ explain findings of the planned analyses and are labelled exploratory in the art
 5. *Integrator of L4* (after the check of the inner step): RotorPy updates the rotor commands once per inner step, so
    the check of the inner step also changes the rate of the attitude loop. The eight V1 flights of the pilot paths in the
    reversed wind were repeated with tighter tolerances at the same step (`verify integrator`).
+6. *Comparison of L3 and L4 in more detail* (after all series of version 1.1): the 2 x 2 tables separately for references
+   that pass and fail L2, for altitude violations and for arrivals without contact, the paired decisions for every limit
+   in S1, the L3 results at 1 % and 5 % for the fixed set of references accepted at 0.1 %, and the L3 tracking error up to
+   the end of the three lost flights.
+7. *Linear attitude loop of L4* (after all series of version 1.1): poles and step responses for the nominal damping ratios
+   1 and 0.7 (`verify loop`). They show that the ratio 0.7 of S3 describes a softer loop with half the stiffness, whose
+   complex pair of poles is better damped but whose step response overshoots.
+8. *Repetition in another software environment* (after all series of version 1.1): a part of the flights was computed again
+   with other versions of Python and of the numerical libraries (`rerun`).

@@ -21,3 +21,14 @@ def test_design_has_five_distinct_flights_per_factor_and_distinct_keys():
     keys = {key_of(path, env, a, 0.95, w, v, m) for a in C.config()["transfer"]["accel_factors"]
             for w, v in flights() for m in ("pointmass", "sixdof")}
     assert len(keys) == 20
+
+
+def test_repetition_covers_pilot_lost_flights_and_margins():
+    from closedloop import rerun as R
+    from closedloop.verify import lost
+    todo, old = R.jobs(), R.recorded()
+    keys = {(s, p, w, v, a, m) for p, x in todo.items() for s, w, v, a in x for m in R.SERIES}
+    assert len(keys) == sum(map(len, todo.values())) * 2 == 326 and keys <= set(old)
+    assert {("main", *x, 1.0, "sixdof") for x in lost()} <= keys
+    row = old[next(k for k in keys if k[0] == "main" and k[-1] == "sixdof" and k[1:4] == lost()[0])]
+    assert not R.flags(row)["arrived"] and R.flags(row)["spatial"]

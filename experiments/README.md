@@ -27,7 +27,7 @@ python -m closedloop figures                        # data/ -> ../paper/figures/
 python ../paper/build_docx.py                       # needs pandoc >= 3.1
 ```
 
-Everything from the beginning (about seven hours on four cores; every series can be interrupted and started
+Everything from the beginning (about eight hours on four cores; every series can be interrupted and started
 again, finished trials are recognised by a key made of their inputs, settings and code):
 
 ```bash
@@ -38,12 +38,20 @@ python -m closedloop run main --workers 4           # L2 and L3: 3120 references
 python -m closedloop run sixdof --workers 4         # L4: 400 flights
 python -m closedloop collect                        # tables of the series, needed by the next steps
 python -m closedloop margin --workers 4             # S1: tighter planning limits
+python -m closedloop transfer --workers 4           # S4: two margins on 40 other paths in three winds, L3 and L4
 python -m closedloop linear --workers 4             # exploratory: limit violations predicted without a flight
 python -m closedloop verify                         # numerical verification, S3, lost flights of L4
 python -m closedloop warsaw                         # mechanism example
 python -m closedloop bench                          # stage times; idle machine, one process
 python -m closedloop collect && python -m closedloop analyse && python -m closedloop figures
 python -m closedloop manifest                       # sizes and SHA-256 of data/
+```
+
+A part of the study can be repeated in another software environment without touching the recorded results
+(326 flights, about half an hour on four cores):
+
+```bash
+python -m closedloop rerun --workers 4              # -> data/verification/rerun.csv, rerun.json
 ```
 
 `python -m closedloop status main` reports finished, missing and failed trials.
@@ -56,6 +64,7 @@ python -m closedloop manifest                       # sizes and SHA-256 of data/
 | `data/paths.json`, `data/path_attempts.json` | control points of the studied paths; every draw and attempt with its outcome |
 | `data/positions_*.csv.gz` | one row per position (path, wind, variant) with the key of its flight |
 | `data/trials_*.csv.gz` | one row per distinct flight: L2, L3 or L4 metrics |
+| `data/trials_margin.csv.gz`, `data/trials_transfer.csv.gz` | flights of the supplementary analyses S1 and S4, L3 and L4 |
 | `data/linear.csv.gz` | the same limits judged on the linear prediction of every flight |
 | `data/solves.csv.gz` | one row per distinct reference: time, solver statistics |
 | `data/results/` | tables of the statistical analysis |
