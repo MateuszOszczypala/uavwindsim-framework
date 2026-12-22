@@ -211,6 +211,14 @@ bundled city maps and the clearance of their example paths, and the safety check
 distance, event boundaries, re-sampling between samples, altitude band, tolerance, the
 outputs of a run and the CLI).
 
+## Experiment
+
+[`experiments/`](experiments/README.md) holds a study of 240 certified paths in the eight city models, 13 winds and
+three combinations of wind knowledge. Each trajectory is judged at four levels: geometric certificate, re-check of the
+reference in the true wind, closed-loop flight of this package, and closed-loop flight of the six-degree-of-freedom model
+of [RotorPy](https://github.com/spencerfolk/rotorpy). The folder contains the protocol, the configuration, the results of
+every flight and the scripts of all tables and figures; `paper/` contains the text of the article.
+
 ## Limitations
 
 - Cubic, clamped B-splines only (the solver's geometry bounds are derived for cubics).

@@ -107,8 +107,8 @@ def load_solver() -> ModuleType:
 class KinematicLimits:
     """Kinematic limits of the fixed-path speed optimisation.
 
-    The defaults are illustrative, not those of a validated vehicle:
-    Va = 20 m/s, At = 3, An = 5, A = 5 m/s^2, Vz+ = 4 m/s, Vz- = 3 m/s, Az+ = Az- = 3 m/s^2.
+    The defaults are illustrative, not those of a validated vehicle: Va = 20 m/s, At = 3, An = 5, A = 5 m/s^2,
+    Vz+ = 4 m/s, Vz- = 3 m/s, Az+ = Az- = 3 m/s^2.
     """
     airspeed_max: float = 20.0       #: maximum airspeed Va [m/s]
     tangential_accel: float = 3.0    #: tangential acceleration and braking At [m/s^2]

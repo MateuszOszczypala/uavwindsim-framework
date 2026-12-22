@@ -1,0 +1,14 @@
+{
+ "overshoot_horizontal": 0.2877226999883231,
+ "time_of_peak_s_horizontal": 0.47850000000000004,
+ "start_ratio_horizontal": 1.2877226999883231,
+ "switch_ratio_horizontal": 1.5754453999766462,
+ "sufficient_factor_horizontal": 0.6347411341674066,
+ "poles_real_max_horizontal": -0.14258925818272877,
+ "overshoot_vertical": 0.3337528946164898,
+ "time_of_peak_s_vertical": 0.4385,
+ "start_ratio_vertical": 1.3337528946164898,
+ "switch_ratio_vertical": 1.6675057892329797,
+ "sufficient_factor_vertical": 0.599698067890955,
+ "poles_real_max_vertical": -0.08511918433551723
+}

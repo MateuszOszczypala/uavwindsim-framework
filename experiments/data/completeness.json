@@ -1,0 +1,44 @@
+{
+ "main": {
+  "positions": 9360,
+  "distinct_trials_planned": 8880,
+  "distinct_trials_done": 8880,
+  "missing_positions": 0,
+  "no_reference": 0,
+  "distinct_references": 3120,
+  "solver_calls": 3120,
+  "solver_failures": 0,
+  "repeated_keys": 0,
+  "error_rows": 0,
+  "stale_trials": 0
+ },
+ "sixdof": {
+  "positions": 480,
+  "distinct_trials_planned": 400,
+  "distinct_trials_done": 400,
+  "missing_positions": 0,
+  "no_reference": 0,
+  "distinct_references": 160,
+  "solver_calls": 0,
+  "solver_failures": 0,
+  "repeated_keys": 0,
+  "error_rows": 0,
+  "stale_trials": 0
+ },
+ "versions": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "casadi": "3.8.2",
+  "uavwindsim": "0.1.0",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "rotorpy": "3.0.0"
+ },
+ "code": {
+  "solver": "a1dc3002ace3c8e4",
+  "flight": "384237cd49896629",
+  "evaluate": "4661319221efc476",
+  "sixdof": "dd41e1ef3f34f5e8"
+ },
+ "config_sha256": "a64e5e02453ded42468df0a1b75e8de8af24a2128989996547f0caff4264a0e7"
+}

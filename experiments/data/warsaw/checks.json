@@ -1,0 +1,20 @@
+{
+ "control_points": 53,
+ "length_m": 1413.5974467496599,
+ "same_control_points_B_C": true,
+ "same_knots_B_C": true,
+ "same_controller_as_scenario": {
+  "horizontal_frequency_radps": true,
+  "vertical_frequency_radps": true,
+  "damping_ratio": true,
+  "integral_gain": true,
+  "integral_limit_mps2": true,
+  "rate_hz": true
+ },
+ "same_vehicle_as_study": true,
+ "same_limits_as_study": true,
+ "mesh_step_m": 0.5,
+ "displacement_east_m": 960.0,
+ "reachable_east_m": 855.8932594246495,
+ "minimum_time_for_displacement_s": 96.0
+}

@@ -1,0 +1,170 @@
+{
+ "main": {
+  "positions": 9360,
+  "distinct_trials_planned": 8880,
+  "distinct_trials_done": 8880,
+  "missing_positions": 0,
+  "no_reference": 0,
+  "distinct_references": 3120,
+  "solver_calls": 3120,
+  "solver_failures": 0,
+  "repeated_keys": 0,
+  "error_rows": 0,
+  "stale_trials": 0,
+  "termination_of_distinct_trials": {
+   "arrived": 8880
+  },
+  "status_of_distinct_trials": {
+   "ok": 8880
+  },
+  "termination_of_positions": {
+   "arrived": 9360
+  },
+  "path_wind_pairs": 3120,
+  "complete_triples": 3120
+ },
+ "sixdof": {
+  "positions": 480,
+  "distinct_trials_planned": 400,
+  "distinct_trials_done": 400,
+  "missing_positions": 0,
+  "no_reference": 0,
+  "distinct_references": 160,
+  "solver_calls": 0,
+  "solver_failures": 0,
+  "repeated_keys": 0,
+  "error_rows": 0,
+  "stale_trials": 0,
+  "termination_of_distinct_trials": {
+   "arrived": 397,
+   "ground_impact": 3
+  },
+  "status_of_distinct_trials": {
+   "ok": 400
+  },
+  "termination_of_positions": {
+   "arrived": 477,
+   "ground_impact": 3
+  },
+  "path_wind_pairs": 160,
+  "complete_triples": 160
+ },
+ "paths": {
+  "total": 240,
+  "by_city": {
+   "warsaw": 30,
+   "london": 30,
+   "vienna": 30,
+   "new_york": 30,
+   "chicago": 30,
+   "sao_paulo": 30,
+   "singapore": 30,
+   "osaka": 30
+  },
+  "pairs": 40,
+  "length_m": {
+   "n": 240,
+   "q05": 553.855219685,
+   "q25": 690.58159615,
+   "median": 798.6402194,
+   "q75": 903.4345546249999,
+   "q95": 1083.4540703499995,
+   "min": 498.6140518,
+   "max": 1420.358275
+  },
+  "detour_ratio": {
+   "n": 240,
+   "q05": 1.0425419286,
+   "q25": 1.12533817925,
+   "median": 1.2219165539999999,
+   "q75": 1.338991215,
+   "q95": 1.5584857458499999,
+   "min": 1.028069598,
+   "max": 1.952092252
+  },
+  "curvature_max_1pm": {
+   "n": 240,
+   "q05": 0.10504855162300002,
+   "q25": 0.22025115,
+   "median": 0.36352357334999996,
+   "q75": 0.7103875259,
+   "q95": 6.675993478649977,
+   "min": 0.0289184339,
+   "max": 709.563995
+  },
+  "turning_deg": {
+   "n": 240,
+   "q05": 125.692769465,
+   "q25": 211.75213509999998,
+   "median": 291.0942252,
+   "q75": 457.98287625,
+   "q95": 683.1041767299997,
+   "min": 60.48440679,
+   "max": 887.051838
+  },
+  "altitude_max_m": {
+   "n": 240,
+   "q05": 5.0,
+   "q25": 27.0,
+   "median": 40.922074975,
+   "q75": 51.0,
+   "q95": 64.739090784,
+   "min": 5.0,
+   "max": 93.0
+  },
+  "clearance_min_m": {
+   "n": 240,
+   "q05": 7.5983711895,
+   "q25": 7.9990119577500005,
+   "median": 8.489281389999999,
+   "q75": 9.11126609525,
+   "q95": 9.716908544899999,
+   "min": 7.22639511,
+   "max": 10.12422837
+  },
+  "clearance_median_m": {
+   "n": 240,
+   "q05": 10.2455361135,
+   "q25": 11.449040365,
+   "median": 12.88424813,
+   "q75": 16.55872123,
+   "q95": 22.751275636499997,
+   "min": 9.529434559,
+   "max": 33.00534807
+  },
+  "share_within_10m": {
+   "n": 240,
+   "q05": 0.013402821818000003,
+   "q25": 0.0639716961575,
+   "median": 0.14996912704999998,
+   "q75": 0.269896123525,
+   "q95": 0.45479088882999996,
+   "min": 0.0,
+   "max": 0.589958159
+  },
+  "control_points": {
+   "n": 240,
+   "q05": 14.0,
+   "q25": 23.0,
+   "median": 29.0,
+   "q75": 41.0,
+   "q95": 59.0,
+   "min": 8.0,
+   "max": 77.0
+  }
+ },
+ "generation": {
+  "attempts": 476,
+  "outcomes": {
+   "accepted": 240,
+   "endpoint_not_connected": 160,
+   "not_distinct": 47,
+   "no_grid_route": 23,
+   "no_free_via_point": 4,
+   "too_long": 2
+  },
+  "other_rows": {},
+  "l1_rejections": 0,
+  "certified": 289
+ }
+}

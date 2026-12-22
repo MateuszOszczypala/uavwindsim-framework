@@ -1,0 +1,124 @@
+uavwindsim 0.1.0 solver digests {'wind_mtsos.py': True, 'bernstein_bounds.py': True}
+casadi 3.8.2 numpy 2.5.5 python 3.13.18 machine x86_64
+
+[cities] height sources (share of footprint area) and prohibited volume
+  chicago    mapped 0.721 floors 0.249 imputed 0.0297  prohibited 0.4389
+  london     mapped 0.414 floors 0.343 imputed 0.2426  prohibited 0.2743
+  new_york   mapped 0.988 floors 0.002 imputed 0.0097  prohibited 0.4880
+  osaka      mapped 0.295 floors 0.631 imputed 0.0739  prohibited 0.2482
+  sao_paulo  mapped 0.884 floors 0.049 imputed 0.0678  prohibited 0.2326
+  singapore  mapped 0.700 floors 0.212 imputed 0.0879  prohibited 0.3043
+  vienna     mapped 0.978 floors 0.008 imputed 0.0137  prohibited 0.2313
+  warsaw     mapped 0.705 floors 0.278 imputed 0.0169  prohibited 0.1348
+
+[A] warsaw_W_10mps: path check clean; status ACCEPTED, T_ref 85.589 s, L 1413.60 m, 2877 intervals, steps 8560, arrived at 85.59 s
+[A] timing [s]: environment 0.94, path check 2.24, solver 32.09 (preparation 6.53, construction 5.96, IPOPT 9.51, verification 0.07), flight 1.23, safety 0.16, metrics 0.33
+    tracking_error_max_m 0.2662208439920564
+    tracking_error_rms_m 0.10642799654479733
+    tracking_cross_track_max_m 0.1695428330632867
+    safety_clearance_min_m 8.11687048182102
+    safety_reference_clearance_min_m 7.967368729398208
+    limit_airspeed_max 20.450486208650187
+    limit_airspeed_time_exceeded_s 3.3200000000000003
+    limit_tangential_accel_max 5.074786602152969
+    limit_tangential_accel_time_exceeded_s 21.69
+    limit_normal_accel_max 5.896159856120331
+    limit_normal_accel_time_exceeded_s 2.21
+    actuator_tilt_max_deg 44.573103724842625
+    actuator_saturation_time_s 0.53
+    actuator_saturation_fraction 0.006191588785046729
+    max climb 26.00 m, altitude range 5.0-31.0 m
+[A] tangential acceleration peak 5.075 m/s2 at t = 53.00 s
+[A] writing outputs 4.98 s
+
+[reversed wind] true wind [-10.  -0.   0.] m/s; east displacement 960.000 m; 10 m/s x T_ref(A) = 855.893 m; minimum time at 10 m/s: 96.000 s
+[C] status ACCEPTED T_ref 127.459 s, solve 32.3 s
+variant                                   A            B           B'             C
+t_ref                             85.589326    85.589326    85.589326    127.458801
+arrival                           85.590000    85.590000    85.590000    127.460000
+tracking_error_max                 0.266221    38.421648    39.862172      0.208876
+tracking_error_rms                 0.106428    13.989770    14.747180      0.052700
+cross_track_max                    0.169543    15.013882    16.074445      0.144613
+signed_distance_min                8.116870    -0.504196    -0.965357      7.987179
+collisions                         0.000000     4.000000     2.000000      0.000000
+collision_s                        0.000000     0.297107     0.518709      0.000000
+collision_depth_max                0.000000     1.004196     1.465357      0.000000
+collision_first_start                   NaN    70.700853    70.625047           NaN
+centre_inside_s                    0.000000     0.080000     0.340000      0.000000
+clearance_entries                  0.000000     2.000000     2.000000      0.000000
+clearance_zone_s                   0.000000     1.588416     1.822708      0.000000
+airspeed_required_max             19.999986    35.665056    35.665056     19.999996
+airspeed_flown_max                20.450486    30.256205    30.244659     20.503650
+airspeed_above_limit_s             3.320000    72.520000    72.780000      4.150000
+tangential_accel_max               5.074787    10.687879    10.422182      4.821808
+tangential_accel_above_limit_s    21.690000    15.530000    15.430000      7.120000
+saturation_s                       0.530000    56.660000    54.360000      0.630000
+tilt_max                          44.573104    44.999994    44.999995     44.524028
+steps                           8560.000000  8560.000000  8560.000000  12747.000000
+
+[verification] straight segment x 320-820 m, y 263.5 m, z 10.5 m (L = 500 m); voxel rows 262-264, layers 9-11 outside the prohibited volume: True
+  headwind 7 m/s    cap 13.0000 step 1.00  ACCEPTED analytic 42.794872 s  solver 42.795111 s  error 2.39e-04 s  peak airspeed 19.999999
+  headwind 7 m/s    cap 13.0000 step 0.25  ACCEPTED analytic 42.794872 s  solver 42.794900 s  error 2.82e-05 s  peak airspeed 19.999996
+  headwind 7 m/s    cap 13.0000 step 0.05  ACCEPTED analytic 42.794872 s  solver 42.794928 s  error 5.58e-05 s  peak airspeed 19.999981
+  crosswind 10 m/s  cap 17.3205 step 1.00  ACCEPTED analytic 34.641016 s  solver 34.641070 s  error 5.40e-05 s  peak airspeed 19.999999
+  crosswind 10 m/s  cap 17.3205 step 0.25  ACCEPTED analytic 34.641016 s  solver 34.641028 s  error 1.22e-05 s  peak airspeed 19.999995
+  crosswind 10 m/s  cap 17.3205 step 0.05  ACCEPTED analytic 34.641016 s  solver 34.641061 s  error 4.46e-05 s  peak airspeed 19.999977
+  tailwind 5 m/s    cap 25.0000 step 1.00  ACCEPTED analytic 28.333333 s  solver 28.333380 s  error 4.67e-05 s  peak airspeed 19.999998
+  tailwind 5 m/s    cap 25.0000 step 0.25  ACCEPTED analytic 28.333333 s  solver 28.333342 s  error 8.61e-06 s  peak airspeed 19.999991
+  tailwind 5 m/s    cap 25.0000 step 0.05  ACCEPTED analytic 28.333333 s  solver 28.333370 s  error 3.66e-05 s  peak airspeed 19.999954
+  time parameterisation of the Warsaw path, 400 random times: max arc-length error 2.50e-12 m
+  signed distance, 1000 random points outside buildings (d 0.00 to 9.93 m): max |package - brute force| 1.78e-15 m
+  signed distance, 300 random points inside buildings (d -9.82 to -0.00 m): max |package - brute force| 1.78e-15 m
+  reversed-wind flight B', all samples: largest chord 0.2264 m, detection guaranteed deeper than l/18 + tol = 0.0226 m
+     1 mm reference (204 chords re-sampled, 46772 points): [('clearance', 69.889, 71.447, 6.0247), ('collision', 70.6247, 70.6565, 0.1112), ('collision', 70.7095, 71.1973, 1.5247), ('clearance', 72.854, 73.1181, 0.2007)]
+     without re-sampling: [('clearance', 69.889, 71.4479, 5.9654), ('collision', 70.625, 70.656, 0.111), ('collision', 70.7095, 71.1973, 1.4654), ('clearance', 72.854, 73.1179, 0.2005)]
+     with re-sampling (8): [('clearance', 69.889, 71.4479, 5.9654), ('collision', 70.625, 70.656, 0.111), ('collision', 70.7095, 71.1973, 1.4654), ('clearance', 72.854, 73.1179, 0.2005)]
+  reversed-wind flight B', every 200th sample: largest chord 44.6708 m, detection guaranteed deeper than l/18 + tol = 2.4917 m
+     1 mm reference (36 chords re-sampled, 1260702 points): [('clearance', 54.2783, 54.9128, 1.6325), ('clearance', 69.8905, 71.5418, 6.3009), ('collision', 70.5894, 71.181, 1.8009), ('clearance', 72.765, 73.2089, 0.7172)]
+     without re-sampling: [('clearance', 69.799, 70.3269, 0.4111)]
+     with re-sampling (8): [('clearance', 54.3145, 54.9116, 1.6243), ('clearance', 69.9171, 71.5448, 5.6446), ('collision', 70.6103, 71.1815, 1.1446), ('clearance', 72.765, 73.198, 0.5805)]
+  flight A lowered by 4 m: z crosses 1.99 m at [2.7769, 83.4811] s, min z 0.9986 m (expected depth 1.0014 m)
+     events: [('altitude_low', 0.0, 2.7769, 1.0), ('altitude_low', 83.4811, 85.59, 1.0014)]
+  flight A: largest sample spacing 0.2716 m, guarantee 0.0251 m
+  horizontal continuous max Re -0.1426; zero-order hold 100.0 Hz spectral radius 0.998574
+  horizontal continuous max Re -0.1426; zero-order hold  50.0 Hz spectral radius 0.997148
+  horizontal continuous max Re -0.1426; zero-order hold  20.0 Hz spectral radius 0.992866
+  horizontal continuous max Re -0.1426; zero-order hold  10.0 Hz spectral radius 0.985724
+  vertical   continuous max Re -0.0851; zero-order hold 100.0 Hz spectral radius 0.999149
+  vertical   continuous max Re -0.0851; zero-order hold  50.0 Hz spectral radius 0.998298
+  vertical   continuous max Re -0.0851; zero-order hold  20.0 Hz spectral radius 0.995743
+  vertical   continuous max Re -0.0851; zero-order hold  10.0 Hz spectral radius 0.991486
+  integration step
+       dt   err_max  clear_min     va_max    at_max
+0  0.0100  0.266221   8.116870  20.450486  5.074787
+1  0.0050  0.266221   8.116870  20.450486  5.074787
+2  0.0025  0.266221   8.116713  20.450486  5.074787
+3  0.0010  0.266221   8.116714  20.450491  5.074787
+  step 0.01 s against 0.001 s: |differences| err_max 3.66e-08, clear_min 1.56e-04, va_max 5.18e-06, at_max 2.20e-07
+  mesh 1.00 m: {'step': 1.0, 'intervals': 1463, 't_ref': 86.96651784568414, 'solve_s': 19.67806485699998, 'status': 'ACCEPTED', 'err_max': 0.2671084486381631, 'va_max': 20.439010313380155, 'at_max': 5.0383887092647885}
+  mesh 0.50 m: {'step': 0.5, 'intervals': 2877, 't_ref': 85.58932594246495, 'solve_s': 31.378052181000044, 'status': 'ACCEPTED', 'err_max': 0.2662208439920564, 'va_max': 20.450486208650187, 'at_max': 5.074786602152969}
+  mesh 0.25 m: {'step': 0.25, 'intervals': 5704, 't_ref': 84.7095481120735, 'solve_s': 58.3424164139999, 'status': 'ACCEPTED', 'err_max': 0.26495196616234556, 'va_max': 20.46152058300519, 'at_max': 5.101178778883893}
+  mesh 0.10 m: {'step': 0.1, 'intervals': 14185, 't_ref': 84.16545594890859, 'solve_s': 122.62717832499993, 'status': 'ACCEPTED', 'err_max': 0.2649593306712775, 'va_max': 20.457531813560497, 'at_max': 5.109810616263189}
+  mesh 0.05 m: {'step': 0.05, 'intervals': 28321, 't_ref': 83.98346137344012, 'solve_s': 270.0276344309998, 'status': 'ACCEPTED', 'err_max': 0.2646379616499696, 'va_max': 20.454176149545113, 'at_max': 5.050263998580043}
+
+[mesh study]
+   step  intervals      t_ref     solve_s    status   err_max     va_max    at_max
+0  1.00       1463  86.966518   19.678065  ACCEPTED  0.267108  20.439010  5.038389
+1  0.50       2877  85.589326   31.378052  ACCEPTED  0.266221  20.450486  5.074787
+2  0.25       5704  84.709548   58.342416  ACCEPTED  0.264952  20.461521  5.101179
+3  0.10      14185  84.165456  122.627178  ACCEPTED  0.264959  20.457532  5.109811
+4  0.05      28321  83.983461  270.027634  ACCEPTED  0.264638  20.454176  5.050264
+
+[city examples]
+        city    status termination       t_ref       length   err_max  clear_min  zone_s  va_ratio
+0     warsaw  ACCEPTED     arrived   87.036026  1413.597447  0.238650   8.104222     0.0  1.014981
+1     london  ACCEPTED     arrived   84.244637  1384.290757  0.252524   8.004503     0.0  1.015689
+2     vienna  ACCEPTED     arrived   75.345336  1384.498342  0.423625   7.555761     0.0  1.014514
+3   new_york  ACCEPTED     arrived  133.512086  1607.439370  0.257232   8.225757     0.0  1.017498
+4    chicago  ACCEPTED     arrived  143.466663  1776.535294  0.259405   7.964308     0.0  1.014731
+5  sao_paulo  ACCEPTED     arrived   92.024302  1439.798309  0.264773   7.723056     0.0  1.014394
+6  singapore  ACCEPTED     arrived   95.652130  1508.102114  0.283065   8.031556     0.0  1.015292
+7      osaka  ACCEPTED     arrived  108.691012  1479.977794  0.300249   8.042007     0.0  1.015110
+[safety example] collision_warsaw_direct in the default mode: ReferenceError: MTSOS status GEOMETRIC_REJECTION: screen_grid: blocked_voxel_at_sample_379
+[safety example] clearance_vienna_no_zone in the default mode: ReferenceError: MTSOS status GEOMETRIC_REJECTION: screen_grid: blocked_voxel_at_sample_158
+[safety example] altitude_sao_paulo in the default mode: ReferenceError: MTSOS status GEOMETRIC_REJECTION: screen_grid: outside_environment_at_sample_188

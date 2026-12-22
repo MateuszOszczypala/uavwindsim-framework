@@ -1,0 +1,9 @@
+path_id,flight_V1_V2,flight_V2_V3,metrics_equal,curve_V2_V3_equal,time_V2_s,time_V3_D180_s
+warsaw-p1-r1,True,True,True,True,62.54306426,67.88278438
+london-p1-r2,True,True,True,True,82.06442422,73.94516957
+vienna-p1-r3,True,True,True,True,55.02458613,59.65223777
+new_york-p1-r4,True,True,True,True,82.24209893,91.12642479
+chicago-p1-r5,True,True,True,True,78.67526154,89.75081179
+sao_paulo-p1-r6,True,True,True,True,50.03135604,68.09026125
+singapore-p1-r1,True,True,True,True,49.43990416,67.93821301
+osaka-p1-r2,True,True,True,True,64.61143569,86.14188399

@@ -1,0 +1,3 @@
+axis,overshoot,time_of_peak_s,start_ratio,switch_ratio,sufficient_factor,poles_real_max
+horizontal,0.2877227,0.4785,1.2877227,1.5754454,0.6347411342,-0.1425892582
+vertical,0.3337528946,0.4385,1.333752895,1.667505789,0.5996980679,-0.08511918434

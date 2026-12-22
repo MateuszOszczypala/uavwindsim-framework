@@ -1,0 +1,135 @@
+{
+  "protocol_version": "1.1",
+  "seed": 20261222,
+  "cities": ["warsaw", "london", "vienna", "new_york", "chicago", "sao_paulo", "singapore", "osaka"],
+  "geometry": {
+    "pairs_per_city": 5,
+    "paths_per_pair": 6,
+    "endpoint_altitude_m": 5.0,
+    "endpoint_free_margin_m": 3.0,
+    "tile_border_m": 25.0,
+    "distance_range_m": [450.0, 1050.0],
+    "bearing_sector_deg": 72.0,
+    "snap_radius_m": 20.0,
+    "min_endpoint_separation_m": 50.0,
+    "max_draws_per_pair": 2000,
+    "max_pair_redraws": 10,
+    "max_attempts_per_pair": 24,
+    "margins_m": [1.0, 2.0, 4.0],
+    "vertical_weights": [1.5, 3.0, 6.0],
+    "corner_lengths_m": [10.0, 20.0, 40.0],
+    "ceilings_m": [30.0, 60.0, 118.0],
+    "via_fraction": [0.25, 0.75],
+    "via_lateral_m": [40.0, 250.0],
+    "via_altitude_m": [5.0, 60.0],
+    "min_mean_separation_m": 10.0,
+    "min_hausdorff_m": 25.0,
+    "max_detour_ratio": 2.0,
+    "grid_cell_m": 2.0,
+    "heuristic_weight": 1.5,
+    "path_border_m": 10.0
+  },
+  "wind": {
+    "forecast_id": "W10",
+    "scenarios": [
+      {"id": "W00", "speed_mps": 0.0, "angle_deg": 0.0, "group": "calm"},
+      {"id": "W05", "speed_mps": 5.0, "angle_deg": 0.0, "group": "speed"},
+      {"id": "W08", "speed_mps": 8.0, "angle_deg": 0.0, "group": "speed"},
+      {"id": "W10", "speed_mps": 10.0, "angle_deg": 0.0, "group": "nominal"},
+      {"id": "W12", "speed_mps": 12.0, "angle_deg": 0.0, "group": "speed"},
+      {"id": "W15", "speed_mps": 15.0, "angle_deg": 0.0, "group": "speed"},
+      {"id": "D-015", "speed_mps": 10.0, "angle_deg": -15.0, "group": "direction"},
+      {"id": "D+015", "speed_mps": 10.0, "angle_deg": 15.0, "group": "direction"},
+      {"id": "D-030", "speed_mps": 10.0, "angle_deg": -30.0, "group": "direction"},
+      {"id": "D+030", "speed_mps": 10.0, "angle_deg": 30.0, "group": "direction"},
+      {"id": "D-090", "speed_mps": 10.0, "angle_deg": -90.0, "group": "direction"},
+      {"id": "D+090", "speed_mps": 10.0, "angle_deg": 90.0, "group": "direction"},
+      {"id": "D180", "speed_mps": 10.0, "angle_deg": 180.0, "group": "direction"}
+    ]
+  },
+  "variants": {
+    "V1": {
+      "profile_wind": "forecast",
+      "estimate": "forecast"
+    },
+    "V2": {
+      "profile_wind": "forecast",
+      "estimate": "true"
+    },
+    "V3": {
+      "profile_wind": "true",
+      "estimate": "true"
+    }
+  },
+  "limits": {
+    "airspeed_max": 20.0,
+    "tangential_accel": 3.0,
+    "normal_accel": 5.0,
+    "total_accel": 5.0,
+    "climb_speed": 4.0,
+    "descent_speed": 3.0,
+    "upward_accel": 3.0,
+    "downward_accel": 3.0
+  },
+  "mtsos": {
+    "max_arc_step_m": 0.5
+  },
+  "vehicle": {
+    "mass_kg": 2.0,
+    "max_thrust_to_weight": 2.0,
+    "min_thrust_to_weight": 0.1,
+    "max_tilt_deg": 45.0,
+    "thrust_time_constant_s": 0.15,
+    "drag_area_horizontal_m2": 0.04,
+    "drag_area_vertical_m2": 0.08,
+    "rotor_drag_per_s": 0.0,
+    "air_density_kgpm3": 1.225,
+    "gravity_mps2": 9.80665
+  },
+  "controller": {
+    "horizontal_frequency_radps": 2.0,
+    "vertical_frequency_radps": 2.5,
+    "damping_ratio": 0.9,
+    "integral_gain": 0.5,
+    "integral_limit_mps2": 2.0,
+    "rate_hz": 100.0
+  },
+  "simulation": {
+    "dt_s": 0.01,
+    "settle_time_s": 10.0,
+    "goal_tolerance_m": 1.0,
+    "goal_speed_tolerance_mps": 0.5
+  },
+  "evaluation": {
+    "vehicle_radius_m": 0.5,
+    "clearance_m": 5.0,
+    "altitude_min_m": 2.0,
+    "altitude_max_m": 120.0,
+    "spatial_tolerance_m": 0.01,
+    "limit_tolerances": [0.001, 0.01, 0.05],
+    "min_speed_for_decomposition_mps": 0.5,
+    "curve_step_m": 0.1,
+    "reference_dt_s": 0.002
+  },
+  "sixdof": {
+    "winds": ["W10", "W08", "D+030", "D180"],
+    "step_s": 0.005,
+    "inertia_kgm2": [0.0217, 0.0217, 0.04],
+    "arm_m": 0.22,
+    "motor_time_constant_s": 0.04,
+    "attitude_delay_s": 0.15,
+    "attitude_damping_ratio": 1.0,
+    "torque_to_thrust_m": 0.016,
+    "max_rotor_speed_radps": 900.0
+  },
+  "margin": {
+    "accel_factors": [1.0, 0.9, 0.8, 0.7, 0.6, 0.5],
+    "speed_factors": [1.0, 0.95],
+    "sixdof_speed_factors": [0.95]
+  },
+  "bootstrap": {
+    "replicates": 5000,
+    "seed": 7,
+    "level": 0.95
+  }
+}
