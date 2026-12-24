@@ -88,15 +88,15 @@ def levels():
     box(1, 25, 16, 9, "forecast wind,\nplanning limits", grey)
     box(1, 13, 16, 9, "true wind", grey)
     box(1, 1, 16, 9, "vehicle, controller,\nwind estimate", grey)
-    box(22, 35, 18, 11, "certificate of the\nwhole curve", blue, "L1")
+    box(22, 35, 18, 11, "certification of the\nwhole path", blue, "L1")
     box(22, 21.5, 18, 10, "minimum-time\nprofile for the\nforecast wind", blue)
-    box(45, 21, 18, 11, "same reference\nin the true wind", blue, "L2")
+    box(45, 21, 18, 11, "reference check in\nthe true wind", blue, "L2")
     ax.add_patch(FancyBboxPatch((45, 0.8), 32, 17, boxstyle="round,pad=0,rounding_size=0.9", fc="white", ec=GREY, lw=0.8, ls=(0, (3, 2))))
-    ax.text(61, 16.4, "closed-loop flight of the same reference", ha="center", va="top", fontsize=7, color=DARK)
-    for x, name, text in ((46, "L3", "point mass with\nthrust lag"), (61.5, "L4", "rigid body with\nfour rotors")):
+    ax.text(61, 16.4, "closed-loop flight of the reference", ha="center", va="top", fontsize=7, color=DARK)
+    for x, name, text in ((46, "L3", "reduced-order\nmodel"), (61.5, "L4", "6-DoF model\n(RotorPy)")):
         box(x, 1.8, 14.5, 11.3, text, blue, name)
     box(82.5, 0.8, 16.5, 17, "one evaluation:\ntracking error,\nbuilding distance,\nplanning limits", blue)
-    box(82.5, 21, 16.5, 11, "accept, reject or\nre-plan the profile", orange)
+    box(82.5, 21, 16.5, 11, "accept, reject\nor recompute\nthe profile", orange)
     arrow((17, 41.5), (22, 41.5))
     arrow((17, 29.5), (22, 28))
     arrow((31, 35), (31, 31.5))
@@ -180,7 +180,7 @@ def warsaw():
     ax.annotate("", (c.x_m - r + 6, c.y_m + r - 8), (c.x_m - r + 31, c.y_m + r - 8), arrowprops=dict(arrowstyle="-|>", lw=1.2, color=DARK, mutation_scale=8))
     ax.text(c.x_m - r + 34, c.y_m + r - 8, "true wind", fontsize=7, va="center")
     ax = axs[1]
-    for name, label in (("A", "in the forecast wind"), ("B", "in the reversed wind (L2)"), ("C", "re-planned profile")):
+    for name, label in (("A", "in the forecast wind"), ("B", "in the reversed wind"), ("C", "recomputed profile")):
         s = d[(d.case == name)]
         s = s[s.time_s <= s.time_s.max()]
         ax.plot(s.time_s, s.ref_airspeed_mps, color=style[name][0], ls=style[name][1], label=label)
@@ -232,7 +232,7 @@ def added(tol: str = "0p1"):
     ax.errorbar(x, y, yerr=np.maximum(err, 0), fmt="none", ecolor=DARK, elinewidth=0.8, capsize=2)
     for a, p in zip(x, passed):
         ax.text(a, 100 * max(p.ci_high, p.city_mean) + 2.5, f"{int(p.num)}", ha="center", va="bottom", fontsize=7)
-    ax.set(ylim=(0, 119), yticks=[0, 25, 50, 75, 100], ylabel="References that\npass L2 (%)", title="Level L2: airspeed of the unchanged reference in the true wind (count above the bar)")
+    ax.set(ylim=(0, 119), yticks=[0, 25, 50, 75, 100], ylabel="Accepted\nreferences (%)", title="Check of the unchanged reference in the true wind, L2 (count above the bar)")
     names = ["limit"] + [f"limit:{n}" for n in ("tangential_accel", "total_accel", "normal_accel", "upward_accel", "downward_accel",
                                                 "airspeed", "climb_speed", "descent_speed")] + ["zone", "overlap"]
     text = {"limit": "Any limit", "zone": "Clearance zone", "overlap": "Building overlap",
@@ -255,7 +255,7 @@ def added(tol: str = "0p1"):
     bx.tick_params(length=0)
     for s in bx.spines.values():
         s.set_visible(False)
-    bx.set_title("Level L3: share of flights with each violation among references that passed L2 (%)")
+    bx.set_title("Reduced-order simulation, L3: flights with each violation among the accepted references (%)")
     letter(ax, "a"), letter(bx, "b")
     return fig
 
@@ -272,7 +272,7 @@ def paired():
     for ax, (name, title, unit) in zip(axs.flat, (("tracking_error_max_m", "Largest tracking error", "m"),
                                                   ("path_distance_max_m", "Largest distance from the path", "m"),
                                                   ("zone", "Flights that enter the clearance zone", "%"),
-                                                  ("time", "Flight time after re-planning (V3 against V2)", "%"))):
+                                                  ("time", "Planned time of V3 relative to V2", "%"))):
         x = wind_axis(ax, order)
         if name == "time":
             q = [p.loc[(w, "time_reference_percent")] if w != "W10" else None for w in order]
@@ -322,9 +322,9 @@ def margin():
     m = pd.read_csv(RESULTS / "margin.csv")
     loop = json.loads((C.DATA_DIR / "verification" / "loop.json").read_text(encoding="utf-8"))
     fig, axs = plt.subplots(1, 3, figsize=(WIDTH, 2.6))
-    series = [("pointmass", 1.0, "L3, speeds × 1.00", MODEL["L3"][0], "o", "-", "white"),
-              ("pointmass", 0.95, "L3, speeds × 0.95", MODEL["L3"][0], "o", "--", MODEL["L3"][0]),
-              ("sixdof", 0.95, "L4, speeds × 0.95", MODEL["L4"][0], "D", "-", MODEL["L4"][0])]
+    series = [("pointmass", 1.0, "reduced-order, speeds × 1.00", MODEL["L3"][0], "o", "-", "white"),
+              ("pointmass", 0.95, "reduced-order, speeds × 0.95", MODEL["L3"][0], "o", "--", MODEL["L3"][0]),
+              ("sixdof", 0.95, "6-DoF, speeds × 0.95", MODEL["L4"][0], "D", "-", MODEL["L4"][0])]
     for mod, sp, label, c, mk, ls, face in series:
         s = m[(m.model == mod) & (m.speed_factor == sp)].sort_values("accel_factor")
         if s.empty:
@@ -339,7 +339,7 @@ def margin():
     axs[1].plot(f, f * loop["switch_ratio_horizontal"], color=DARK, lw=0.9, ls=(0, (1, 1)), label="linear loop")
     axs[1].legend(handles=[axs[1].lines[-1]], loc="upper right", fontsize=7, handlelength=2.0)
     axs[1].axhline(1, color=GREY, lw=0.8)
-    axs[0].set(ylabel="Flights above a limit (%)", title="Any limit exceeded", ylim=(-4, 128), yticks=[0, 25, 50, 75, 100])
+    axs[0].set(ylabel="Flights above a limit (%)", title="Any limit exceeded", ylim=(-4, 136), yticks=[0, 25, 50, 75, 100])
     axs[1].set(ylabel="Peak tangential acc. / limit", title="Peak in the flight")
     axs[2].set(ylabel="Extra planned time (%)", title="Price in flight time")
     axs[0].legend(loc="upper left", borderaxespad=0, handlelength=1.8, labelspacing=0.2)
@@ -384,15 +384,15 @@ def agreement(tol: str = "0p1"):
             v = C.config()["evaluation"]["clearance_m"]
             ax.axhline(v, color=GREY, lw=0.6), ax.axvline(v, color=GREY, lw=0.6)
         ax.plot(lim, lim, color=GREY, lw=0.8, ls=(0, (1, 1)), zorder=0)
-        ax.set(xlim=lim, ylim=lim, title=title, xlabel="L3", aspect="equal")
-    axs[0].set_ylabel("L4")
+        ax.set(xlim=lim, ylim=lim, title=title, xlabel="Reduced-order model", aspect="equal")
+    axs[0].set_ylabel("6-DoF model")
     handles, labels = axs[0].get_legend_handles_labels()
     fig.legend(handles, [f"true wind {t}" for t in labels], loc="outside upper center", ncols=4, handletextpad=0.1)
     rows = [f"limit_{tol}"] + [f"limit:{n}:{tol}" for n in ("tangential_accel", "total_accel", "normal_accel", "upward_accel", "downward_accel",
                                                             "airspeed", "climb_speed", "descent_speed")] + ["zone_violation", "overlap", "no_arrival"]
     text = [("Any limit")] + [LIMIT_LABEL[r.split(":")[1]] for r in rows[1:9]] + ["Clearance zone", "Building overlap", "No arrival at the goal"]
-    parts = (("both_yes", "violation at L3 and L4", "#7A5AA6", ""), ("only_l3", "only at L3", MODEL["L3"][0], "////"),
-             ("only_l4", "only at L4", MODEL["L4"][0], "\\\\\\\\"), ("both_no", "no violation at either", "#E8E8E8", ""))
+    parts = (("both_yes", "violation in both models", "#7A5AA6", ""), ("only_l3", "only reduced-order", MODEL["L3"][0], "////"),
+             ("only_l4", "only 6-DoF", MODEL["L4"][0], "\\\\\\\\"), ("both_no", "no violation in either", "#E8E8E8", ""))
     left = np.zeros(len(rows))
     for key, label, c, hatch in parts:
         v = np.array([t.loc[r, key] for r in rows], float)
@@ -415,11 +415,11 @@ def agreement(tol: str = "0p1"):
 def cost():
     s = pd.read_csv(C.DATA_DIR / "timing" / "stages.csv")
     first = s.sort_values("repetition").groupby(["path_id", "stage"]).seconds.last().unstack("stage")
-    shown = [("route_and_smoothing", "Route search and smoothing", GREY), ("certificate", "L1: certificate of the curve", "#2B8A6E"),
+    shown = [("route_and_smoothing", "Route search and smoothing", GREY), ("certificate", "Certification of the path (L1)", "#2B8A6E"),
              ("reference_plain", "Minimum-time reference", GREY), ("reference_further_wind", "Reference, further wind of the path", GREY),
-             ("reference_read", "Reading a stored reference", GREY), ("l2_check", "L2: re-check in the true wind", "#7A5AA6"),
+             ("reference_read", "Reading a stored reference", GREY), ("l2_check", "Check of the reference (L2)", "#7A5AA6"),
              ("linear_prediction", "Linear prediction of the flight", "#7A5AA6"),
-             ("l3_total", "L3: flight and evaluation", MODEL["L3"][0]), ("l4_total", "L4: flight and evaluation", MODEL["L4"][0])]
+             ("l3_total", "Reduced-order flight and evaluation (L3)", MODEL["L3"][0]), ("l4_total", "6-DoF flight and evaluation (L4)", MODEL["L4"][0])]
     fig, ax = plt.subplots(figsize=(WIDTH, 2.7))
     for i, (key, _, c) in enumerate(shown):
         v = first[key].to_numpy()
