@@ -1,6 +1,6 @@
 """Figures of the article, drawn only from ``data/`` (no number is typed here).
 
-``python -m closedloop figures [name ...]`` writes ``figures/fig_<name>.png``, 16 cm wide.
+``python -m closedloop figures [name ...]`` writes ``figures/fig_<name>.png``, 16 cm wide (``levels``: 18.4 cm).
 """
 from __future__ import annotations
 
@@ -67,50 +67,47 @@ def letter(ax, s, rise=5):
 
 # ------------------------------------------------------------------------------- figures
 def levels():
-    fig = plt.figure(figsize=(WIDTH, 3.0), layout="none")
+    """The four levels: planned motion in the upper row, closed-loop flight in the lower one, inputs in grey."""
+    fig = plt.figure(figsize=(7.25, 4.15), layout="none")            # the width of the text, so that 9.5 pt stays 9.5 pt
     ax = fig.add_axes((0, 0, 1, 1))
-    ax.set(xlim=(0, 100), ylim=(0, 48))
+    ax.set(xlim=(0, 100), ylim=(0, 57.2))
     ax.axis("off")
     blue, grey, orange = ("#DCE9F5", "#1F77B4"), ("#EFEFEF", GREY), ("#FBE6DB", "#C8501E")
+    ink, size = "#111111", 9.5
 
-    def box(x, y, w, h, text, style, bold=None):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.9", fc=style[0], ec=style[1], lw=0.9))
-        if bold:
-            ax.text(x + w / 2, y + h - 1.6, bold, ha="center", va="top", fontsize=8, fontweight="bold", color=DARK)
-            ax.text(x + w / 2, (y + h - 4.4 + y) / 2, text, ha="center", va="center", fontsize=7, color=DARK, linespacing=1.25)
-        else:
-            ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=7, color=DARK, linespacing=1.25)
+    def box(x, y, w, h, text, style, name=None):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=0.8", fc=style[0], ec=style[1], lw=1.2))
+        if name:
+            ax.text(x + w / 2, y + h - 1.5, name, ha="center", va="top", fontsize=12, fontweight="bold", color=ink)
+        ax.text(x + w / 2, y + (h - 4.0 if name else h) / 2, text, ha="center", va="center", fontsize=size, color=ink,
+                linespacing=1.25)
 
-    def arrow(a, b, style="-|>", **kw):
-        ax.add_patch(FancyArrowPatch(a, b, arrowstyle=style, mutation_scale=7, lw=0.9, color=DARK, shrinkA=0, shrinkB=0, **kw))
+    def arrow(a, b):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle="-|>", mutation_scale=12, lw=1.3, color=ink, shrinkA=0, shrinkB=0))
 
-    box(1, 37, 16, 9, "voxel map,\nB-spline path", grey)
-    box(1, 25, 16, 9, "forecast wind,\nplanning limits", grey)
-    box(1, 13, 16, 9, "true wind", grey)
-    box(1, 1, 16, 9, "vehicle, controller,\nwind estimate", grey)
-    box(22, 35, 18, 11, "certification of the\nwhole path", blue, "L1")
-    box(22, 21.5, 18, 10, "minimum-time\nprofile for the\nforecast wind", blue)
-    box(45, 21, 18, 11, "reference check in\nthe true wind", blue, "L2")
-    ax.add_patch(FancyBboxPatch((45, 0.8), 32, 17, boxstyle="round,pad=0,rounding_size=0.9", fc="white", ec=GREY, lw=0.8, ls=(0, (3, 2))))
-    ax.text(61, 16.4, "closed-loop flight of the reference", ha="center", va="top", fontsize=7, color=DARK)
-    for x, name, text in ((46, "L3", "reduced-order\nmodel"), (61.5, "L4", "6-DoF model\n(RotorPy)")):
-        box(x, 1.8, 14.5, 11.3, text, blue, name)
-    box(82.5, 0.8, 16.5, 17, "one evaluation:\ntracking error,\nbuilding distance,\nplanning limits", blue)
-    box(82.5, 21, 16.5, 11, "accept, reject\nor recompute\nthe profile", orange)
-    arrow((17, 41.5), (22, 41.5))
-    arrow((17, 29.5), (22, 28))
-    arrow((31, 35), (31, 31.5))
-    arrow((40, 26.5), (45, 26.5))
-    ax.plot([17, 42.5, 42.5], [17.5, 17.5, 23], color=DARK, lw=0.9)
-    arrow((42.5, 23), (45, 23))
-    ax.plot([42.5, 42.5], [17.5, 12], color=DARK, lw=0.9)
-    arrow((42.5, 12), (45, 12))
-    arrow((17, 5.5), (45, 5.5))
-    arrow((54, 21), (54, 17.8))
-    arrow((63, 26.5), (82.5, 26.5))
-    arrow((77, 9), (82.5, 9))
-    arrow((90.7, 17.8), (90.7, 21))
-    ax.text(72.7, 27.2, "required airspeed", ha="center", va="bottom", fontsize=7, color=GREY)
+    a, b, c, d, w = 0.6, 26.2, 51.8, 77.4, 22.0                      # left edges of the four columns, width of a box
+    box(a, 48, w, 8.6, "Voxel map,\nB-spline path", grey)
+    box(b, 48, w, 8.6, "Forecast wind,\nplanning limits", grey)
+    box(c, 48, w, 8.6, "True wind", grey)
+    box(a, 28, w, 15, "Certification of\nthe whole path", blue, "L1")
+    box(b, 28, w, 15, "Minimum-time\nspeed profile\n(reference)", blue)
+    box(c, 28, w, 15, "Check of the\nreference in\nthe true wind", blue, "L2")
+    box(d, 28, w, 15, "Accept, reject\nor recompute\nthe profile", orange)
+    box(a, 0.6, w, 22.4, "True wind,\nvehicle,\ncontroller,\nwind estimate", grey)
+    ax.add_patch(FancyBboxPatch((b, 0.6), c + w - b, 22.4, boxstyle="round,pad=0,rounding_size=0.8", fc="white", ec=GREY,
+                                lw=1.2, ls=(0, (4, 2))))
+    ax.text((b + c + w) / 2, 21.6, "Closed-loop flight of the reference", ha="center", va="top", fontsize=size, color=ink)
+    box(b + 1.4, 2, 21.6, 14.6, "Reduced-order\nmodel", blue, "L3")
+    box(c + w - 23.0, 2, 21.6, 14.6, "6-DoF model\n(RotorPy)", blue, "L4")
+    box(d, 0.6, w, 22.4, "One evaluation:\ntracking error,\ndistance to\nbuildings,\nplanning limits", blue)
+    for x in (a, b, c):
+        arrow((x + w / 2, 48), (x + w / 2, 43))
+    for x in (a, b, c):
+        arrow((x + w, 35.5), (x + 25.6, 35.5))
+    arrow((c + w / 2, 28), (c + w / 2, 23))
+    arrow((a + w, 11.8), (b, 11.8))
+    arrow((c + w, 11.8), (d, 11.8))
+    arrow((d + w / 2, 23), (d + w / 2, 28))
     return fig
 
 
