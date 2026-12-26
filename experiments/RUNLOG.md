@@ -2,6 +2,9 @@
 
 Commands that were really run for the results in `data/`, what went wrong and how it was handled. All times are UTC.
 Machine: see `data/timing/machine.json`. Every command was run from `experiments/` with one thread per process.
+The work was done in a private development repository that also holds the manuscript. The script `paper/build_docx.py`, which
+only formats the manuscript, is not part of this repository. The commits were copied here without the folder `paper/`, with their
+original dates; their identifiers therefore differ.
 
 | Start | Command | Result |
 |:---|:---|:---|
@@ -25,7 +28,7 @@ Machine: see `data/timing/machine.json`. Every command was run from `experiments
 | 16:09 | `python -m pytest tests` in the root (package) and in `experiments/` | package: 75 passed, 2 skipped (video tests, Playwright not installed for Python); experiments: 31 passed |
 | 16:10 | `python paper/build_docx.py --pdf` | manuscript, supplement and highlights, no missing value |
 | 16:56 | `python software_checks/run_checks.py` | numerical checks of the package on its own examples, no errors; ended at 17:19 |
-| 18:49 | commit `bb485f4` | protocol 1.2 with the rules, factors, paths and winds of analysis S4, pushed before its first flight |
+| 18:49 | commit `db28873` of 22 December 2026 (`bb485f4` in the private development repository) | protocol 1.2 with the rules, factors, paths and winds of analysis S4, pushed before its first flight |
 | 18:49 | `python -m closedloop transfer --workers 4` | analysis S4: 240 references and 800 flights (400 at L3, 400 at L4), no errors; ended at 20:11 |
 | 18:51 | `python -m closedloop verify loop` | the same values as at 10:19, and the linear attitude loop of L4 (`attitude_loop.csv`, exploratory) |
 | 20:05 | `python -m closedloop rerun --workers 4` | in a separate installation (Python 3.11.18, NumPy 2.0.2, SciPy 1.13.1, CasADi 3.6.7, RotorPy 3.0.0): 114 references and 326 flights, no decision changed; ended at 20:33 |
@@ -51,5 +54,4 @@ Machine: see `data/timing/machine.json`. Every command was run from `experiments
   already been completed.
 - *Start without the virtual environment:* the first start of `verify impact` failed at import and was repeated at once.
 
-**Not done.** No comparison with flight data, no gusts or resolved wind fields, no hardware test. The Guide for Authors of the journal could not
-be opened from this environment, so the limits of length follow the instructions of the author.
+**Not done.** No comparison with flight data, no gusts or resolved wind fields, no hardware test.

@@ -23,8 +23,7 @@ Tables, figures and the statistics from the versioned results (minutes, no fligh
 
 ```bash
 python -m closedloop analyse                        # data/ -> data/results/
-python -m closedloop figures                        # data/ -> ../paper/figures/
-python ../paper/build_docx.py                       # needs pandoc >= 3.1
+python -m closedloop figures                        # data/ -> figures/
 ```
 
 Everything from the beginning (about eight hours on four cores; every series can be interrupted and started
@@ -71,6 +70,7 @@ python -m closedloop rerun --workers 4              # -> data/verification/rerun
 | `data/verification/`, `data/timing/`, `data/warsaw/` | numerical checks, stage times, mechanism example |
 | `data/MANIFEST.csv` | size and SHA-256 of every data file |
 | `software_checks/` | numerical checks of the package on its own examples: mesh, integration step, signed distance, reversed wind |
+| `figures/` | figures drawn from `data/` (not versioned) |
 | `runs/` | logs of the runs (JSON Lines, not versioned) |
 
 The three variants have identical inputs in the forecast wind and share one flight, so `positions_main` has

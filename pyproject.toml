@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,12 +8,13 @@ version = "0.1.0"
 description = "Flight simulation of B-spline UAV trajectories in 3-D urban environments with steady wind, using wind-aware minimum-time speed optimisation (MTSOS)."
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
-authors = [{name = "Mateusz Oszczypala"}]
+# Code: MIT. Bundled city maps: ODbL 1.0.
+license = "MIT AND ODbL-1.0"
+license-files = ["LICENSE", "src/uavwindsim/viewer/THREE_LICENSE.txt", "src/uavwindsim/data/cities/LICENSE-DATA.md"]
+authors = [{name = "Mateusz Oszczypała"}]
 keywords = ["UAV", "trajectory", "B-spline", "wind", "MTSOS", "minimum-time", "simulation", "urban air mobility"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Topic :: Scientific/Engineering",
     "Intended Audience :: Science/Research",
@@ -34,7 +35,7 @@ test = ["pytest>=7", "matplotlib>=3.7", "shapely>=2.0", "pyproj>=3.4"]
 uavwindsim = "uavwindsim.cli:main"
 
 [project.urls]
-Repository = "https://github.com/MateuszOszczypala/uavwindsim"
+Repository = "https://github.com/MateuszOszczypala/uavwindsim-framework"
 
 [tool.setuptools.packages.find]
 where = ["src"]

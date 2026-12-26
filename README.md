@@ -64,16 +64,26 @@ B-spline path + voxel map + wind
 Python 3.10 or newer.
 
 ```bash
-pip install "uavwindsim[plot] @ git+https://github.com/MateuszOszczypala/uavwindsim"
-# or, from a clone
-pip install -e ".[test]"
+git clone https://github.com/MateuszOszczypala/uavwindsim-framework
+cd uavwindsim-framework
+pip install -e ".[plot]"
 uavwindsim check          # verifies the solver files and that IPOPT is available
 ```
 
-Video export needs the extra `video` and a Chromium for Playwright:
-`pip install "uavwindsim[video]"` and `python -m playwright install chromium` (an installed
-Chrome or Edge also works). Building new city maps needs the extra `cities` (`pip install "uavwindsim[cities]"`: pyarrow,
-shapely, pyproj); the bundled maps load without it.
+The commands below are run from the root of the clone, which holds the example scenarios. To use
+only the package in another project, install it without a clone:
+
+```bash
+pip install "uavwindsim[plot] @ git+https://github.com/MateuszOszczypala/uavwindsim-framework"
+```
+
+The package is not on PyPI. Optional extras are added in the brackets of either command, for
+example `pip install -e ".[plot,video]"`:
+
+- `video`: flight video; also needs a Chromium for Playwright, `python -m playwright install
+  chromium` (an installed Chrome or Edge also works);
+- `cities`: building new city maps (pyarrow, shapely, pyproj); the bundled maps load without it;
+- `test`: running the tests.
 
 The CasADi wheels on PyPI include IPOPT, so no separate solver installation is needed.
 
@@ -200,6 +210,7 @@ licensed under ODbL 1.0 (© OpenStreetMap contributors, Overture Maps Foundation
 ## Tests
 
 ```bash
+pip install -e ".[test]"
 python -m pytest -q        # about 80 tests, about two minutes
 ```
 
@@ -217,7 +228,7 @@ outputs of a run and the CLI).
 three combinations of wind knowledge. Each trajectory is judged at four levels: geometric certificate, re-check of the
 reference in the true wind, closed-loop flight of this package, and closed-loop flight of the six-degree-of-freedom model
 of [RotorPy](https://github.com/spencerfolk/rotorpy). The folder contains the protocol, the configuration, the results of
-every flight and the scripts of all tables and figures; `paper/` contains the text of the article.
+every flight and the scripts of all tables and figures.
 
 ## Limitations
 

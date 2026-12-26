@@ -1,6 +1,6 @@
 """Figures of the article, drawn only from ``data/`` (no number is typed here).
 
-``python -m closedloop figures [name ...]`` writes ``../paper/figures/fig_<name>.png``, 16 cm wide.
+``python -m closedloop figures [name ...]`` writes ``figures/fig_<name>.png``, 16 cm wide.
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from . import config as C
 from .analysis import LIMIT_NAMES, load
 from .geometry import load_paths
 
-OUT = C.ROOT.parent / "paper" / "figures"
+OUT = C.ROOT / "figures"
 RESULTS = C.DATA_DIR / "results"
 WIDTH = 6.3
 GREY, LIGHT, DARK = "#6B6B6B", "#D9D9D9", "#222222"
